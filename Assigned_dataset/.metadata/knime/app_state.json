@@ -1,0 +1,22 @@
+{
+  "version" : "5.4.1.v202501291459",
+  "projects" : [ {
+    "name" : "HealthCare",
+    "active" : true,
+    "origin" : {
+      "providerId" : "local",
+      "spaceId" : "local",
+      "relativePath" : "HealthCare"
+    }
+  } ],
+  "mostRecentlyUsedProjects" : [ {
+    "name" : "HealthCare",
+    "timeUsed" : "2025-03-07T09:27:04.60885462Z",
+    "origin" : {
+      "providerId" : "local",
+      "spaceId" : "local",
+      "projectType" : "WORKFLOW",
+      "relativePath" : "HealthCare"
+    }
+  } ]
+}

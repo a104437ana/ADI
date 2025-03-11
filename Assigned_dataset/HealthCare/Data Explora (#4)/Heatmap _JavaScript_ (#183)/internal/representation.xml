@@ -54,7 +54,7 @@
     <entry key="enableZoom" type="xboolean" value="true"/>
     <entry key="enablePanning" type="xboolean" value="true"/>
     <entry key="showZoomResetButton" type="xboolean" value="false"/>
-    <entry key="dataTableId" type="xstring" value="c56c1534-2225-40c4-80a9-9ac35b31adb9"/>
+    <entry key="dataTableId" type="xstring" value="54ec4826-329e-4017-948c-f4af1c103383"/>
     <config key="filterIds">
         <entry key="array-size" type="xint" value="6"/>
         <entry key="0" type="xstring" isnull="true" value=""/>

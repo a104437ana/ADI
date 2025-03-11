@@ -45,3 +45,58 @@ Target: Test Results
 
 Os atributos "name" e "doctor" são muito únicos, bem como os hospitais, no entanto a minha teoria é
 que os nomes dos hospitais são o primeiro nome de cada hospital.
+
+# ToDo
+
+## Data Exploration and Visualization
+
+If possible, more.
+
+## Models
+
+### Data Treatment
+
+### Types of partitioning
+
+1. Dado pelos professores
+2. Juntar os datasets dos professores e fazer:
+    2.1 Partitioning (Hold out)
+    2.2 X-Partitioner (Cross)
+
+### Models
+
+Para cada tipo de partitioning
+
+Pares   -
+Ímpares -
+
+(All Predictors)
+
+#### Classification
+
+1. Random Forest
+2. Decision Tree
+3. Naive Bayes
+4. MultiLayerPerceptron (MLP)
+5. SVM
+6. PNN
+7. PMML
+8. SOTA
+9. Ruleset
+10. Tree Ensemble
+11. PMML Ensemble
+12. Logistic Regression
+13. DL4J Feedforward (Classification)
+
+#### Regression
+
+1. Regression
+2. Simple Regression Tree
+3. Random Forest (Regression)
+4. Fuzzy Rule
+5. Gradient Boosted Trees (Regression)
+6. Tree Ensemble (Regression)
+7. PMML Gradient Boosted Trees
+8. PMML Simple Regression Tree
+9. DL4J Feedforward (Regression)
+10. PMML Gradient Boosted Trees (Regression)

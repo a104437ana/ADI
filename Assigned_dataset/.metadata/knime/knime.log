@@ -1,0 +1,96 @@
+2025-03-11 15:39:17,458 : ERROR : main :  : KnimeBrowserView :  :  : %cerror%c RPC Client:: Error RPC request 
+      background: #c0392b;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      Error: No such node ID: 3:6 valid [3:1, 3:2, 3:4] (source: http://org.knime.ui.java/assets/index-CS720IlZ.js; line: 87)
+2025-03-11 15:39:17,459 : ERROR : main :  : KnimeBrowserView :  :  : %cerror%c Unhandled rejection:: 
+      background: #c0392b;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      [object Object] (source: http://org.knime.ui.java/assets/index-CS720IlZ.js; line: 87)
+2025-03-11 15:39:17,460 : ERROR : main :  : KnimeBrowserView :  :  : Uncaught (in promise) Error: No such node ID: 3:6 valid [3:1, 3:2, 3:4] (source: http://org.knime.ui.java/assets/index-CS720IlZ.js; line: 45)
+2025-03-11 16:18:57,363 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:60 : No aggregation column defined
+2025-03-11 16:18:57,740 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:98 : No aggregation column defined
+2025-03-11 16:18:57,742 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:134 : No aggregation column defined
+2025-03-11 16:18:58,115 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:195 : No aggregation column defined
+2025-03-11 16:18:58,123 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:201 : No aggregation column defined
+2025-03-11 16:18:58,158 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:117 : No aggregation column defined
+2025-03-11 16:18:58,159 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:157 : No aggregation column defined
+2025-03-11 16:18:58,173 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:173 : No aggregation column defined
+2025-03-11 16:18:58,179 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:211 : No aggregation column defined
+2025-03-11 16:18:58,192 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:134 : No aggregation column defined
+2025-03-11 16:18:58,193 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:98 : No aggregation column defined
+2025-03-11 16:18:58,196 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:60 : No aggregation column defined
+2025-03-11 16:18:58,211 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:195 : No aggregation column defined
+2025-03-11 16:18:58,220 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:201 : No aggregation column defined
+2025-03-11 16:18:58,221 : WARN  : comm-pool-thread-4 :  : Node : Color Manager : 3:4:196 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:58,224 : WARN  : comm-pool-thread-4 :  : Node : Color Manager : 3:4:202 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:58,225 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:117 : No aggregation column defined
+2025-03-11 16:18:58,226 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:157 : No aggregation column defined
+2025-03-11 16:18:58,227 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:173 : No aggregation column defined
+2025-03-11 16:18:58,231 : WARN  : comm-pool-thread-4 :  : Node : GroupBy : 3:4:211 : No aggregation column defined
+2025-03-11 16:18:58,231 : WARN  : comm-pool-thread-4 :  : Node : Color Manager : 3:4:174 : Column "Insurance Provider" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:58,233 : WARN  : comm-pool-thread-4 :  : Node : Color Manager : 3:4:212 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:59,381 : ERROR : KNIME-Worker-2-Excel Reader 3:2 :  : Node : Excel Reader : 3:2 : Execute failed: The specified file Assigned_dataset/healthcare_datasets/healthcare_test.xlsx does not exist.
+org.knime.core.node.InvalidSettingsException: The specified file Assigned_dataset/healthcare_datasets/healthcare_test.xlsx does not exist.
+	at org.knime.core.node.util.CheckUtils.checkSetting(CheckUtils.java:273)
+	at org.knime.core.node.util.CheckUtils.checkSetting(CheckUtils.java:223)
+	at org.knime.filehandling.core.defaultnodesettings.filechooser.AbstractFileChooserPathAccessor.getRootPath(AbstractFileChooserPathAccessor.java:318)
+	at org.knime.filehandling.core.defaultnodesettings.filechooser.AbstractFileChooserPathAccessor.getFSPaths(AbstractFileChooserPathAccessor.java:225)
+	at org.knime.filehandling.core.node.table.reader.paths.PathSettings$1.getItems(PathSettings.java:105)
+	at org.knime.filehandling.core.node.table.reader.TableReaderNodeModel.getPaths(TableReaderNodeModel.java:195)
+	at org.knime.filehandling.core.node.table.reader.TableReaderNodeModel.execute(TableReaderNodeModel.java:158)
+	at org.knime.ext.poi3.node.io.filehandling.excel.reader.ExcelTableReaderNodeModel.execute(ExcelTableReaderNodeModel.java:106)
+	at org.knime.core.node.NodeModel.executeModel(NodeModel.java:596)
+	at org.knime.core.node.Node.invokeFullyNodeModelExecute(Node.java:1284)
+	at org.knime.core.node.Node.execute(Node.java:1049)
+	at org.knime.core.node.workflow.NativeNodeContainer.performExecuteNode(NativeNodeContainer.java:603)
+	at org.knime.core.node.exec.LocalNodeExecutionJob.mainExecute(LocalNodeExecutionJob.java:98)
+	at org.knime.core.node.workflow.NodeExecutionJob.internalRun(NodeExecutionJob.java:198)
+	at org.knime.core.node.workflow.NodeExecutionJob.run(NodeExecutionJob.java:117)
+	at org.knime.core.util.ThreadUtils$RunnableWithContextImpl.runWithContext(ThreadUtils.java:369)
+	at org.knime.core.util.ThreadUtils$RunnableWithContext.run(ThreadUtils.java:223)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.knime.core.util.ThreadPool$MyFuture.run(ThreadPool.java:123)
+	at org.knime.core.util.ThreadPool$Worker.run(ThreadPool.java:246)
+2025-03-11 16:18:59,381 : ERROR : KNIME-Worker-3-Excel Reader 3:1 :  : Node : Excel Reader : 3:1 : Execute failed: The specified file Assigned_dataset/healthcare_datasets/healthcare_train.xlsx does not exist.
+org.knime.core.node.InvalidSettingsException: The specified file Assigned_dataset/healthcare_datasets/healthcare_train.xlsx does not exist.
+	at org.knime.core.node.util.CheckUtils.checkSetting(CheckUtils.java:273)
+	at org.knime.core.node.util.CheckUtils.checkSetting(CheckUtils.java:223)
+	at org.knime.filehandling.core.defaultnodesettings.filechooser.AbstractFileChooserPathAccessor.getRootPath(AbstractFileChooserPathAccessor.java:318)
+	at org.knime.filehandling.core.defaultnodesettings.filechooser.AbstractFileChooserPathAccessor.getFSPaths(AbstractFileChooserPathAccessor.java:225)
+	at org.knime.filehandling.core.node.table.reader.paths.PathSettings$1.getItems(PathSettings.java:105)
+	at org.knime.filehandling.core.node.table.reader.TableReaderNodeModel.getPaths(TableReaderNodeModel.java:195)
+	at org.knime.filehandling.core.node.table.reader.TableReaderNodeModel.execute(TableReaderNodeModel.java:158)
+	at org.knime.ext.poi3.node.io.filehandling.excel.reader.ExcelTableReaderNodeModel.execute(ExcelTableReaderNodeModel.java:106)
+	at org.knime.core.node.NodeModel.executeModel(NodeModel.java:596)
+	at org.knime.core.node.Node.invokeFullyNodeModelExecute(Node.java:1284)
+	at org.knime.core.node.Node.execute(Node.java:1049)
+	at org.knime.core.node.workflow.NativeNodeContainer.performExecuteNode(NativeNodeContainer.java:603)
+	at org.knime.core.node.exec.LocalNodeExecutionJob.mainExecute(LocalNodeExecutionJob.java:98)
+	at org.knime.core.node.workflow.NodeExecutionJob.internalRun(NodeExecutionJob.java:198)
+	at org.knime.core.node.workflow.NodeExecutionJob.run(NodeExecutionJob.java:117)
+	at org.knime.core.util.ThreadUtils$RunnableWithContextImpl.runWithContext(ThreadUtils.java:369)
+	at org.knime.core.util.ThreadUtils$RunnableWithContext.run(ThreadUtils.java:223)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.knime.core.util.ThreadPool$MyFuture.run(ThreadPool.java:123)
+	at org.knime.core.util.ThreadPool$Worker.run(ThreadPool.java:246)
+2025-03-11 16:18:59,406 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:134 : No aggregation column defined
+2025-03-11 16:18:59,407 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:98 : No aggregation column defined
+2025-03-11 16:18:59,408 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:60 : No aggregation column defined
+2025-03-11 16:18:59,415 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:195 : No aggregation column defined
+2025-03-11 16:18:59,422 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:201 : No aggregation column defined
+2025-03-11 16:18:59,422 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : Color Manager : 3:4:196 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:59,425 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : Color Manager : 3:4:202 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:59,426 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:117 : No aggregation column defined
+2025-03-11 16:18:59,426 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:157 : No aggregation column defined
+2025-03-11 16:18:59,427 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:173 : No aggregation column defined
+2025-03-11 16:18:59,429 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : GroupBy : 3:4:211 : No aggregation column defined
+2025-03-11 16:18:59,430 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : Color Manager : 3:4:174 : Column "Insurance Provider" has no nominal values set: execute predecessor or add Binner.
+2025-03-11 16:18:59,431 : WARN  : KNIME-Worker-3-Excel Reader 3:1 :  : Node : Color Manager : 3:4:212 : Column "Test Results" has no nominal values set: execute predecessor or add Binner.
