@@ -1,4 +1,0 @@
-Assigned_dataset/healthcare_datasets/healthcare_test.xlsx
-/home/mariana/GitHub/ADI/Assigned_dataset/healthcare_datasets/healthcare_test.xlsx
-Assigned_dataset/healthcare_datasets/healthcare_train.xlsx
-/home/mariana/GitHub/ADI/Assigned_dataset/healthcare_datasets/healthcare_train.xlsx
