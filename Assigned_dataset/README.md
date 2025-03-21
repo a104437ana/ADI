@@ -43,5 +43,82 @@ Target: Test Results
 26. Test Results for each Medication
 27. Test Results per Hospitalization Time
 
-Os atributos "name" e "doctor" são muito únicos, bem como os hospitais, no entanto a minha teoria é
-que os nomes dos hospitais são o primeiro nome de cada hospital.
+The attributes 'name' and 'doctor' are very unique, as are the hospitals. However, my theory is that
+the names of the hospitals are the first name of each hospital. (Mariana)
+
+# ToDo
+
+## Data Exploration and Visualization
+
+If possible, more.
+
+## Preprocessing
+
+If possible, more.
+
+## Models
+
+### Data Treatment
+
+Adapt each treatment to the model (leave all the paths with the attempts).
+
+### Types of partitioning
+
+1. Given by the professors
+2. Join the professors' datasets and do the following:
+    2.1 Partitioning (Hold out)
+    2.2 X-Partitioner (Cross)
+
+### Models
+
+For each type of partitioning:
+
+Pares   - Mariana
+Ímpares - Sara
+
+(All predictors bellow:)
+
+#### Classification
+
+1. Random Forest
+2. Decision Tree
+3. Naive Bayes
+4. MultiLayerPerceptron (MLP)
+5. SVM
+6. PNN
+7. PMML
+8. SOTA
+9. Ruleset
+10. Tree Ensemble
+11. PMML Ensemble
+12. Logistic Regression
+13. DL4J Feedforward (Classification)
+
+#### Regression
+
+1. Regression
+2. Simple Regression Tree
+3. Random Forest (Regression)
+4. Fuzzy Rule
+5. Gradient Boosted Trees (Regression)
+6. Tree Ensemble (Regression)
+7. PMML Gradient Boosted Trees
+8. PMML Simple Regression Tree
+9. DL4J Feedforward (Regression)
+10. PMML Gradient Boosted Trees (Regression)
+
+
+### Results
+
+To analyze the performance of the models, we should focus on the following points:
+
+**Classification:**
+- Accuracy
+- Precision
+- Recall
+
+**Regression:**
+- MAE (Mean Absolute Error)
+- MSE (Mean Squared Error)
+- RMSE (Root Mean Squared Error)
+
