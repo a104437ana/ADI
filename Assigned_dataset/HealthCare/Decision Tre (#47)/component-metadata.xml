@@ -5,6 +5,7 @@
     <in-ports>
         <port name="Port 1"/>
         <port name="Port 2"/>
+        <port name="Port 3"/>
     </in-ports>
     <out-ports>
         <port name="Port 1"/>
