@@ -81,17 +81,17 @@ Pares   - Mariana
 #### Classification
 
 1. Random Forest
-2. Decision Tree
+2. Decision Tree -> in progress
 3. Naive Bayes
 4. MultiLayerPerceptron (MLP)
 5. SVM
 6. PNN
 7. PMML
-8. SOTA
+8. SOTA -> in progress
 9. Ruleset
-10. Tree Ensemble
+10. Tree Ensemble -> in progress
 11. PMML Ensemble
-12. Logistic Regression
+12. Logistic Regression -> in progress
 13. DL4J Feedforward (Classification)
 
 #### Regression
