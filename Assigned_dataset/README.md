@@ -13,6 +13,7 @@ Target: Test Results
 7. Room-Floor Consistency Check
 8. Cross Table of Connection between Test Results and Medical Condition
 9. Check consistency of Admission and Discharge date
+10. Check Invalid Dates
 
 ## Data Visualization:
 
@@ -84,9 +85,9 @@ Pares   - Mariana
 1. Random Forest -> in progress
 2. Decision Tree -> in progress
 3. Naive Bayes -> in progress
-4. MultiLayerPerceptron (MLP)
+4. MultiLayerPerceptron (MLP) -> in progress
 5. SVM
-6. PNN
+6. PNN -> in progress
 7. PMML
 8. SOTA -> in progress
 9. Ruleset
