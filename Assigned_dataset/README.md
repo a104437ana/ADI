@@ -95,6 +95,7 @@ Pares   - Mariana
 11. PMML Ensemble
 12. Logistic Regression -> in progress
 13. DL4J Feedforward (Classification)
+14. Fuzzy Rule Learner -> in progress
 
 #### Regression
 
@@ -109,6 +110,11 @@ Pares   - Mariana
 9. DL4J Feedforward (Regression)
 10. PMML Gradient Boosted Trees (Regression)
 
+#### Segmentation
+
+1. k-Means
+2. k-Medoids
+3. Fuzzy c-Means
 
 ### Results
 
