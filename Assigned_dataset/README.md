@@ -102,15 +102,14 @@ Pares   - Mariana
 1. Regression
 2. Simple Regression Tree -> in progress
 3. Random Forest (Regression)
-4. Fuzzy Rule
+4. PMML Gradient Boosted Trees (Regression) -> in progress
 5. Gradient Boosted Trees (Regression)
 6. Tree Ensemble (Regression) -> in progress
 7. PMML Gradient Boosted Trees
 8. PMML Simple Regression Tree -> in progress
-9. DL4J Feedforward (Regression)
-10. PMML Gradient Boosted Trees (Regression) -> in progress
+9. DL4J Feedforward (Regression) 
 
-#### Segmentation, k = 3, k = 5, k = 2 e k = 10 (no mínimo k = 3)
+#### Segmentation, só para um k (calculado anteriormente)
 
 1. k-Means
 2. k-Medoids
