@@ -88,8 +88,8 @@ Pares   - Mariana
 4. MultiLayerPerceptron (MLP) -> in progress
 5. SVM
 6. PNN -> in progress
-7. PMML
-8. SOTA -> in progress
+7. PMML -> in progress
+8. KNN -> in progress
 9. Ruleset
 10. Tree Ensemble -> in progress
 11. PMML Ensemble
