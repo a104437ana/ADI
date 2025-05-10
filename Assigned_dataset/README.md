@@ -86,34 +86,34 @@ Pares   - Mariana
 2. Decision Tree -> in progress
 3. Naive Bayes -> in progress
 4. MultiLayerPerceptron (MLP) -> in progress
-5. SVM
+5. SVM -> not viable
 6. PNN -> in progress
 7. PMML -> in progress
 8. KNN -> in progress
 9. Ruleset
 10. Tree Ensemble -> in progress
-11. PMML Ensemble
+11. PMML Ensemble -> in progress
 12. Logistic Regression -> in progress
-13. DL4J Feedforward (Classification)
+13. DL4J Feedforward (Classification) -> not viable
 14. Fuzzy Rule Learner -> in progress
 
 #### Regression
 
-1. Regression
+1. Regression -> in progress
 2. Simple Regression Tree -> in progress
-3. Random Forest (Regression)
+3. Random Forest (Regression) -> in progress
 4. PMML Gradient Boosted Trees (Regression) -> in progress
-5. Gradient Boosted Trees (Regression)
+5. Gradient Boosted Trees (Regression) -> in progress
 6. Tree Ensemble (Regression) -> in progress
-7. PMML Gradient Boosted Trees
+7. PMML Gradient Boosted Trees -> in progress
 8. PMML Simple Regression Tree -> in progress
-9. DL4J Feedforward (Regression) 
+9. DL4J Feedforward (Regression) -> not viable
 
-#### Segmentation, só para um k (calculado anteriormente)
+#### Segmentation, k=3 e k=2
 
-1. k-Means
-2. k-Medoids
-(3. Fuzzy c-Means -> avaliar se fazemos ou não)
+1. k-Means -> in progress
+2. k-Medoids -> in progress
+3. Fuzzy c-Means -> in progress
 
 ### Results
 
