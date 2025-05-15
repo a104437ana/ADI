@@ -90,13 +90,13 @@ de projetos com objetivos diferentes, como é este caso.
 
 De modo que, o trabalho foi desenvolvido com dois conjuntos de dados em paralelo:
 \begin{itemize}
-    \item Um dataset de classificação, fornecido pelos docentes, com o objetivo de prever uma
+    \item Um \emph{dataset} de classificação, fornecido pelos docentes, com o objetivo de prever uma
     categoria;
-    \item Um dataset de regressão, escolhido pelo grupo, onde se pretende prever uma variável
+    \item Um \emph{dataset} de regressão, escolhido pelo grupo, onde se pretende prever uma variável
     contínua.
 \end{itemize}
 Apesar de se tratarem de problemas distintos, a mesma estrutura metodológica foi mantida para ambos
-os datasets, pois considera-se que o CRISP-DM oferece a flexibilidade necessária para tratar
+os \emph{datasets}, pois considera-se que o CRISP-DM oferece a flexibilidade necessária para tratar
 diferentes tipos de problemas de forma sistemática e coerente.
 
 O presente relatório encontra-se estruturado de acordo com as diferentes fases da metodologia
@@ -104,11 +104,39 @@ CRISP-DM, permitindo uma descrição clara e sequencial do trabalho desenvolvido
 
 \section{\emph{Dataset} Atribuído}
 
-{\color{red} TODO}
+O \emph{dataset} de classificação utilizado neste projeto insere-se na área da saúde e contém
+registos hospitalares de pacientes. Cada linha representa uma ocorrência de admissão hospitalar, com
+variáveis que abrangem informações demográficas, administrativas e clínicas, como o nome do
+paciente, idade, género, tipo de admissão, hospital, médico responsável, medicação administrada,
+companhia de seguros, entre outras. O \emph{target} deste \emph{dataset} é o test\_results, que
+representa o resultado de um exame médico realizado durante o internamento e assume um de três
+possíveis valores: ``Normal'', ``Abnormal'' ou ``Inconclusive''.
+
+Este problema enquadra-se no domínio da classificação multiclasse, sendo particularmente
+relevante em contextos hospitalares, onde a antecipação do resultado de testes médicos pode ajudar
+no apoio à decisão médica, na gestão de recursos e na prioritização de cuidados.
 
 \subsection{Estudo de Negócio}
 
-{\color{red} TODO}
+O estudo de negócio tem como ponto de partida a necessidade de apoio à decisão no contexto clínico,
+mais concretamente no processo de avaliação e interpretação de resultados médicos. O objetivo
+principal consiste no desenvolvimento de um sistema que permita classificar automaticamente
+resultados clínicos, contribuindo para uma resposta mais eficiente e fundamentada por parte das
+equipas de saúde.
+
+Esse sistema poderá ser utilizado como suporte à decisão médica auxiliando na triagem e na
+prioritização de casos. A automatização deste tipo de tarefa pretende também reduzir a carga de
+trabalho dos profissionais de saúde, aumentando a consistência e rapidez no tratamento de informação
+clínica.
+
+A situação atual demonstra uma crescente pressão sobre os serviços de saúde, o que reforça a
+importância de soluções tecnológicas que possam apoiar decisões clínicas de forma rápida e fiável.
+Nesse sentido, torna-se relevante recorrer a abordagens de ciência de dados para construir modelos
+robustos que possam ser integrados em ambientes hospitalares.
+
+Foram assim definidos os seguintes objetivos: explorar diferentes métodos de classificação
+automática, identificar as abordagens mais adequadas ao problema, e avaliar a sua aplicabilidade
+prática num cenário clínico.
 
 \subsection{Análise dos Dados}
 
