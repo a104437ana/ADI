@@ -11,6 +11,8 @@
 \usepackage{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{subcaption}
 
 \lstdefinestyle{codestyle}{
     commentstyle=\color{teal},
@@ -140,15 +142,231 @@ prática num cenário clínico.
 
 \subsection{Análise dos Dados}
 
-{\color{red} TODO}
+Antes de iniciar qualquer processo de modelação, é essencial compreender os dados disponíveis. Esta
+secção apresenta a análise realizada sobre o \emph{dataset}, com especial atenção à sua estrutura,
+qualidade e plausibilidade clínica. O objetivo é identificar problemas, extrair padrões iniciais e
+garantir que os dados estão adequadamente preparados para as fases seguintes do projeto.
 
 \subsubsection{Análise do \emph{Dataset}}
 
-{\color{red} TODO}
+\textbf{Exploração Inicial dos Dados}
+
+No início do processo, foi realizada uma exploração detalhada do \emph{dataset} de classificação com
+o objetivo de compreender melhor a sua estrutura, identificar potenciais problemas e recolher
+informação útil para etapas futuras de preparação e modelação dos dados.
+
+Foram analisadas estatísticas descritivas, padrões de valores nulos, inconsistências nos dados e
+relações básicas entre variáveis. Verificou-se que a variável \emph{Billing Amount}, embora numérica
+por natureza, estava armazenada como string, necessitando de conversão adequada. A variável
+\emph{Age} apresentou uma distribuição entre os 13 e os 89 anos, e a variável \emph{Gender} revelou
+inconsistências semânticas, com diferentes formas de representação de género (p.e., “male”,
+“masculine”, “boy”). Também foram identificadas entradas com \emph{Medical Condition} e
+\emph{Medication} mal escritas (p.e., “obesitty” e “peniciline”), e nomes distintos para hospitais
+e médicos com variações pouco padronizadas.
+
+Foi observada a presença de valores nulos em variáveis como \emph{Insurance Provider}, \emph{Doctor}
+e \emph{Blood Type}. Em particular, os valores ausentes na \emph{Insurance Provider} levantaram
+dúvidas, pois esses pacientes apresentam, ainda assim, valores de \emph{Billing Amount}, o que
+contradiz a descrição do \emph{dataset}.
+
+Do ponto de vista temporal, foram detetadas datas inválidas (como 30 de fevereiro), exigindo uma
+validação de qualidade dos dados temporais. Apesar disso, constatou-se que todas as datas de alta
+(\emph{Discharge Date}) ocorrem após a data de admissão, o que indica consistência sequencial.
+
+Em termos de unicidade, identificou-se que apenas um paciente se repete no \emph{dataset}, sugerindo
+que a base de dados representa predominantemente admissões únicas. Além disso, observou-se uma
+regularidade interessante entre o número do quarto e o piso do hospital, embora esta relação não se
+tenha revelado relevante para a variável alvo.
+
+A matriz de correlação entre variáveis numéricas revelou valores praticamente nulos, indicando fraca
+relação linear direta entre as variáveis.
+
+\textbf{Visualização dos Dados}
+
+Com o suporte de diversas visualizações gráficas, foi obtida informação importante. Abaixo
+apresentam-se os gráficos mais relevantes acompanhados dos principais insights. Algumas imagens
+foram incluídas diretamente, enquanto outras estão disponíveis nos anexos.
+
+\begin{itemize}
+    \item \textbf{Distribuição por grupo etário (5 bins)} — A maioria dos pacientes encontra-se na
+    faixa etária entre os 29 e os 73 anos, com uma média do \emph{Billing Amount} aproximadamente
+    constante entre faixas etárias, exceto nos mais jovens, que apresentam valores ligeiramente
+    superiores.
+
+    \begin{center}
+        \includegraphics[width=0.65\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Age Group5Bin.png}
+    \end{center}
+
+    \item \textbf{Distribuição por género, tipo sanguíneo, seguradora e medicação} — Estas variáveis
+    apresentam distribuições relativamente equilibradas, apesar de algumas inconsistências nas
+    categorias textuais.
+
+    \begin{center}
+        \includegraphics[width=0.2\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per gender.png}
+    \end{center}
+
+    \item \textbf{Distribuição por tipo de admissão} — Verificou-se uma predominância clara de
+    admissões do tipo \emph{Emergency}, seguidas de \emph{Elective} e \emph{Urgent}. A admissão
+    \emph{Immediate} é bastante rara.
+
+    \begin{center}
+        \includegraphics[width=0.2\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution Per Admission Type.png}
+    \end{center}
+
+    \item \textbf{Distribuição por condição médica} — As doenças mais frequentes são
+    \emph{Hypertension}, \emph{Diabetes}, \emph{Cancer} e \emph{Asthma}. Condições como
+    \emph{Arthritis} e \emph{Obesity} são menos comuns.
+
+    \begin{center}
+        \includegraphics[width=0.2\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Medical Condition.png}
+    \end{center}
+
+    \item \textbf{Distribuição de medicação por condição médica} — Observou-se que as mesmas
+    medicações são usadas em praticamente todas as condições, levantando dúvidas sobre a
+    plausibilidade clínica dos dados.
+
+    \begin{center}
+        \includegraphics[width=0.4\textwidth]
+        {images/Atribuido/AnaliseDados/Medical Conditions with Medication Distribution.png}
+    \end{center}
+
+    \item \textbf{Tempo médio de internamento por condição médica} — O tempo médio de internamento é
+    bastante estável, situando-se em torno dos 15 dias independentemente da doença.
+
+    \begin{center}
+        \includegraphics[width=0.4\textwidth]
+        {images/Atribuido/AnaliseDados/Hospitalization Time vs Medical Condition.png}
+    \end{center}
+
+    \item \textbf{Média do \emph{Billing Amount} por condição médica e seguradora} — Não se
+    verificam grandes variações, sugerindo uma política de faturação uniforme. Há pequenas exceções
+    em doenças específicas, mas não significativas.
+
+    \begin{center}
+        \includegraphics[width=0.3\textwidth]
+{images/Atribuido/AnaliseDados/AverageBillingAmountperInsuranceProviderforeachMedicalCondition.png}
+    \end{center}
+
+    \item \textbf{Distribuição dos resultados dos testes clínicos} — A variável alvo,
+    \emph{Test Results}, encontra-se bem distribuída entre \emph{Normal}, \emph{Abnormal} e
+    \emph{Inconclusive}, com \emph{Abnormal} ligeiramente menos frequente.
+
+    \begin{center}
+        \includegraphics[width=0.2\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Test Results.png}
+    \end{center}
+
+\end{itemize}
+
+Outras visualizações relevantes, como gráficos de correlação, comparações entre tempo de
+internamento e \emph{Billing Amount}, distribuição de hospitais e análise de outliers, podem ser
+consultadas nos Anexos para não comprometer a fluidez da leitura do relatório principal.
+
+\begin{multicols}{2}
+    \begin{itemize}
+        \item Distribution per Age Group (3 Bins)
+        \item Distribution per Age Group (5 Bins)
+        \item Distribution per Gender
+        \item Distribution per Blood Type
+        \item Distribution per Medical Condition
+        \item Distribution per Hospital (sem tratamento de dados)
+        \item Distribution per Hospital (com tratamento de dados)
+        \item Distribution per Insurance Provider
+        \item Distribution per Admission Type
+        \item Distribution per Medication
+        \item Distribution per Test Results
+        \item Number of Doctors per Medical Condition
+        \item Average Billing Amount per Medical Condition
+        \item Average Billing Amount per Insurance Provider
+        \item Average Billing Amount per Age Group (3 Bins)
+        \item Average Billing Amount per Age Group (5 Bins)
+        \item Hospitalization Time vs Medical Condition
+        \item Hospitalization Time vs Average Billing Amount
+        \item Recurring Medical Conditions of the Unique Patient with Multiple Admissions
+        \item Admission Types with Age Group Distribution (3 Bins)
+        \item Admission Types with Age Group Distribution (5 Bins)
+        \item Medical Conditions with Medication Distribution
+        \item Average Billing Amount per Insurance Provider for each Medical Condition (Heatmap)
+        \item Test Results for each Medical Condition
+        \item Test Results for each Medication
+        \item Test Results per Hospitalization Time
+        \item Medical Condition per Floor Number
+    \end{itemize}
+\end{multicols}
+
+\noindent
+Gráficos não incluídos diretamente no corpo do relatório por questões de espaço podem ser
+consultados nos Anexos.
 
 \subsubsection{Conclusão sobre o \emph{Dataset}}
 
-{\color{red} TODO}
+A análise do \emph{dataset} permitiu identificar não apenas problemas de qualidade de dados, mas
+também inconsistências do ponto de vista clínico e da lógica do mundo real. Estes aspetos são
+cruciais para garantir que o modelo final tenha uma aplicabilidade prática e não aprenda padrões
+irrelevantes.
+
+\textbf{Qualidade dos Dados}
+
+Foram identificadas várias questões estruturais e semânticas:
+\begin{itemize}
+    \item Erros ortográficos e variantes inconsistentes em variáveis como \emph{Medical Condition},
+    \emph{Medication}, \emph{Gender} e \emph{Hospital} afetam a fiabilidade categórica e obrigam à
+    normalização antes da modelação.
+
+    \item Valores em formato incorreto, como o \emph{Billing Amount} representado como string em vez
+    de um valor numérico, limitam imediatamente qualquer análise quantitativa.
+
+    \item Presença de datas inválidas, como ``30 de fevereiro'' ou ``31 de abril'', indicam falhas
+    no sistema de \emph{input} dos dados, o que compromete a integridade temporal da base.
+
+    \item Níveis de granularidade excessivos em campos como \emph{Doctor} e \emph{Hospital}, com
+    centenas de valores únicos, dificultam a generalização dos modelos e introduzem ruído.
+
+    \item Dados em conflito lógico, como pacientes sem seguradora mas com valores de faturação
+    registados (sendo que este valor, de acordo com a descrição, corresponde ao montante cobrado à
+    seguradora) levantam dúvidas sobre a fidelidade do registo.
+\end{itemize}
+
+\textbf{Inconsistências Clínicas com o Mundo Real}
+
+Para além de problemas estruturais, identificaram-se várias incongruências que não fazem sentido num
+contexto médico real:
+
+\begin{itemize}
+    \item Prescrição de medicamentos sem relação clara com a condição médica. A atribuição das
+    mesmas medicações a condições tão distintas como \emph{Diabetes}, \emph{Cancer} ou \emph{Asthma}
+    levanta dúvidas quanto à validade da informação. Na prática clínica, certos medicamentos têm
+    indicações muito específicas.
+
+    \item Medicamentos altamente distintos (p.e. \emph{Lipitor} e \emph{Paracetamol}) são utilizados
+    indiscriminadamente entre condições, o que não reflete prática clínica real.
+
+    \item Ausência de ligação entre gravidade da condição e tempo de internamento. Doenças crónicas
+    complexas como \emph{Cancer} têm tempos médios de internamento semelhantes a doenças como
+    \emph{Obesity}, o que não é comum na realidade hospitalar.
+
+    \item Nenhuma existe associação entre o tipo de admissão e medicação. Não se observam diferenças
+    nos tratamentos consoante o tipo de entrada — por exemplo, pacientes em estado de emergência
+    recebem os mesmos tratamentos que pacientes em admissão eletiva.
+
+    \item Distribuição igualitária de resultados clínicos por hospital, médico, tipo de admissão ou
+    medicação sugere que os resultados foram atribuídos de forma aleatória ou artificial.
+
+    \item Falta de relação entre tempo de internamento e valor da fatura. Na prática, quanto maior o
+    tempo de internamento, maior tende a ser o custo — o que aqui não se verifica, podendo indicar
+    um modelo simplificado.
+\end{itemize}
+
+A base de dados parece sintética ou gerada artificialmente, dado o padrão altamente regular em
+certas variáveis (p.e. \emph{billing amount} constante, medicamentos sem ligação à condição).
+
+Estas observações são críticas, pois qualquer modelo desenvolvido com dados incoerentes tenderá a
+aprender padrões falsos, podendo comprometer a sua utilidade prática. Assim, é fundamental tratar e
+corrigir estes aspetos antes da modelação.
 
 \subsection{Preparação dos Dados}
 
@@ -269,5 +487,192 @@ prática num cenário clínico.
 \begin{thebibliography}{9}
 \end{thebibliography}
 \endgroup
+
+\begingroup
+\section{Anexos}
+\renewcommand{\section}[2]{}
+
+\subsection{\emph{Dataset} Atribuído}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Admission Types with Age Group Distribution (3 Bins).png}
+        \caption{Tipos de Admissão com Distribuição por Faixa Etária (3 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Admission Types with Age Group Distribution (5 Bins).png}
+        \caption{Tipos de Admissão com Distribuição por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Insurance Provider.png}
+        \caption{Valor Médio de Faturação por Seguradora}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+{images/Atribuido/AnaliseDados/AverageBillingAmountperInsuranceProviderMedicalConditionHeatMap.png}
+        \caption{Valor Médio de Faturação por Seguradora para Cada Condição Médica (Mapa de Calor)}
+    \end{subfigure}
+    \caption{Análise dos Valores de Faturação por Seguradora}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Age Group5Bin.png}
+        \caption{Valor Médio de Faturação por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Medical Condition.png}
+        \caption{Valor Médio de Faturação por Condição Médica}
+    \end{subfigure}
+    \caption{Análise dos Valores Médios de Faturação por Faixa Etária e Condição Médica}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per age group.png}
+        \caption{Distribuição por Faixa Etária (3 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per age group5Bin.png}
+        \caption{Distribuição por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Faixa Etária}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Hospital with data treatment.png}
+        \caption{Distribuição por Hospital (com Tratamento de Dados)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Hospital without data treatment.png}
+        \caption{Distribuição por Hospital (sem Tratamento de Dados)}
+    \end{subfigure}
+    \caption{Comparação das Distribuições por Hospital com e sem Tratamento de Dados}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Blood Type.png}
+        \caption{Distribuição por Tipo Sanguíneo}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.35\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Insurance Provider.png}
+        \caption{Distribuição por Seguradora}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Tipo Sanguíneo e Seguradora}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Medical Condition.png}
+        \caption{Distribuição por Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Medication.png}
+        \caption{Distribuição por Medicação}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Condição Médica e Medicação}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Hospitalization Time vs Average Billing Amount.png}
+        \caption{Tempo de Internamento vs Valor Médio de Faturação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Hospitalization Time vs Medical Condition.png}
+        \caption{Tempo de Internamento vs Condição Médica}
+    \end{subfigure}
+    \caption{Análise do Tempo de Internamento em Relação ao Valor de Faturação e Condição Médica}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Medical Conditions with Medication Distribution.png}
+        \caption{Condições Médicas com Distribuição de Medicação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Medical Conditon per Floor Number.png}
+        \caption{Condição Médica por Número do Andar}
+    \end{subfigure}
+    \caption{Análise das Condições Médicas com Distribuição de Medicação e Número do Andar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Number of doctors per Medical Condition.png}
+        \caption{Número de Médicos por Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+{images/Atribuido/AnaliseDados/RecurringMedicalConditionsUniquePatientwithMultipleAdmissions.png}
+        \caption{Condições Médicas Recorrentes do Paciente Único com Múltiplas Admissões}
+    \end{subfigure}
+    \caption{Análise de Médicos e Condições Médicas Recorrentes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results for each Medical Condition.png}
+        \caption{Resultados dos Testes para Cada Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results for each Medication.png}
+        \caption{Resultados dos Testes para Cada Medicação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results per Hospitalization Time.png}
+        \caption{Resultados dos Testes por Tempo de Internamento}
+    \end{subfigure}
+\caption{Análise dos Resultados dos Testes por Condição Médica, Medicação e Tempo de Internamento}
+\end{figure}
 
 \end{document}
