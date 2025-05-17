@@ -86,7 +86,7 @@
 
 Para estruturar o desenvolvimento do trabalho, foi adotada a metodologia CRISP-DM (Cross
 Industry Standard Process for Data Mining). Esta metodologia mostrou ser a mais adequada para a
-abordagem que pretendida, pois estrutura o processo de análise de dados em etapas claras e
+abordagem que se pretendia, pois estrutura o processo de análise de dados em etapas claras e
 iterativas, de modo que facilita a organização e a consistência do trabalho, mesmo quando se tratam
 de projetos com objetivos diferentes, como é este caso.
 
@@ -341,8 +341,8 @@ Foram identificadas várias questões estruturais e semânticas:
     \emph{Medication}, \emph{Gender} e \emph{Hospital} afetam a fiabilidade categórica e obrigam à
     normalização antes da modelação.
 
-    \item Valores em formato incorreto, como o \emph{Billing Amount} representado como string em vez
-    de um valor numérico, limitam imediatamente qualquer análise quantitativa.
+    \item Valores com formato incorreto, como o \emph{Billing Amount} representado como string em
+    vez de um valor numérico, limitam imediatamente qualquer análise quantitativa.
 
     \item Presença de datas inválidas, como ``30 de fevereiro'' ou ``31 de abril'', indicam falhas
     no sistema de \emph{input} dos dados, o que compromete a integridade temporal da base.
@@ -378,7 +378,7 @@ contexto médico real:
     recebem os mesmos tratamentos que pacientes em admissão eletiva.
 
     \item Distribuição igualitária de resultados clínicos por hospital, médico, tipo de admissão ou
-    medicação sugere que os resultados foram atribuídos de forma aleatória ou artificial.
+    medicação sugerem que os resultados foram atribuídos de forma aleatória ou artificial.
 
     \item Falta de relação entre tempo de internamento e valor da fatura. Na prática, quanto maior o
     tempo de internamento, maior tende a ser o custo — o que aqui não se verifica, podendo indicar
@@ -519,7 +519,7 @@ subrepresentada) e \emph{oversampling} (amostragem super-representada), incluind
 
 Nos dados de treino, aplicaram-se técnicas de balanceamento, como  \emph{undersampling}
 (\emph{equal size sampling}) e \emph{oversampling} (\emph{SMOTE} - Synthetic Minority Over-sampling
-Technique) em diversos modelos, com o objetivo de mitigar problemas de classes desiquilibradas,
+Technique) em diversos modelos, com o objetivo de mitigar problemas de classes desequilibradas,
 neste caso a classe \emph{Inconclusive}. Estas técnicas foram aplicadas exclusivamente aos dados de
 treino, para evitar a introdução de viés nos dados de teste e garantir uma avaliação imparcial dos
 modelos.
@@ -593,11 +593,18 @@ metodologias distintas sobre o mesmo conjunto de dados. Consideraram-se técnica
     \item Tree Ensemble: Combina várias árvores para melhorar a robustez e generalização do modelo.
     Mitiga o sobreajuste característico de árvores individuais.
     \item Logistic Regression: Modelo estatístico clássico para classificação binária e multiclasse.
+    \item Random Forest: Algoritmo que combina várias árvores de decisão criadas a partir de
+    amostras aleatórias dos dados. É resistente ao sobreajuste, lida bem com dados ruidosos e
+    permite identificar as variáveis mais relevantes para a classificação.
     \item Fuzzy Rule Learner e Random Forest: Utilizado para lidar com valores em falta,
     aproveitando a capacidade do Fuzzy Logic de lidar com incerteza e a robustez do Random Forest em
     classificações gerais.
     \item H2O Gradient Boosting Machine (GBM): Técnica de ensemble baseada em \emph{boosting}, que
     corrige erros iterativamente, adequada para maximizar performance de previsão.
+    \item Naive Bayes: Algoritmo probabilístico simples baseado no Teorema de Bayes, assume
+    independência entre atributos. É eficaz em problemas de classificação com grande
+    dimensionalidade e tem baixo custo computacional, sendo adequado como linha de base.
+
 \end{itemize}
 
 \begin{figure}[H]
@@ -612,11 +619,22 @@ Para efeitos comparativos, o atributo \textit{test\_result} foi mapeado para val
 , 2), permitindo aplicar modelos de regressão:
 
 \begin{itemize}
+    \item Linear Regression: Modelo estatístico clássico para regressão, assume uma relação linear
+    entre os atributos independentes e a variável-alvo. É simples, interpretável e serve
+    frequentemente como linha de base para comparação com modelos mais complexos.
     \item Simple Regression Tree e PMML Regression Tree: Versões adaptadas de árvores de decisão
     para regressão. Permitem modelar de forma simples relações entre variáveis.
     \item PMML Gradient Boosted Trees: Usado pela sua capacidade de prever com maior precisão devido
     à combinação iterativa de modelos fracos.
+    \item Gradient Boosted Trees (Regression): Técnica de \emph{ensemble} baseada em
+    \emph{boosting}, que combina múltiplas árvores de decisão construídas sequencialmente. Cada
+    árvore corrige os erros da anterior, permitindo capturar relações complexas entre variáveis
+    	contínuas com elevada precisão.
     \item Tree Ensemble: Variante regressiva do modelo de ensemble de árvores.
+    \item Random Forest (Regression): Modelo de \emph{ensemble} baseado em múltiplas árvores de
+    decisão treinadas sobre subconjuntos aleatórios dos dados. Oferece boa generalização e é
+    resistente ao sobreajuste, sendo eficaz em problemas com relações complexas entre variáveis
+    contínuas.
     \item Keras (Rede Neural): Arquitetura densa com várias camadas escondidas, ativação linear,
     permitindo modelar relações contínuas nos dados.
 \end{itemize}
@@ -738,6 +756,10 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     5000 épocas. A categoria de referência foi ``Normal'' e foram calculadas estatísticas dos
     coeficientes.
 
+    \item Random Forest (Regressão): foram usados 100 modelos base, critério de divisão
+    \emph{Information Gain Ratio}, profundidade máxima de 10 níveis e mínimo de 1 registo por nó.
+    As variáveis foram incluídas manualmente e a \emph{seed} é fixa para reprodutibilidade.
+
     \item Fuzzy Rule Learner + Random Forest: o modelo fuzzy usou imputação por incorporação de
     \emph{missing values}, função de normalização Min/Max (FuzzyNorm), e redução por
     VolumeBorderBased. O modelo Random Forest subsequente compensou falhas do modelo fuzzy na
@@ -747,6 +769,8 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     taxa de aprendizagem de 0{,}1 e mínimo de 10 observações ponderadas por nó. A melhoria relativa
     mínima por divisão foi 0{,}0001. A taxa de amostragem por árvore e por nível foi 1, sem
     alteração relativa por nível.
+    \item Naive Bayes: foi usada uma probabilidade mínima de 0{,}0001 e desvio padrão mínimo de
+    0{,}0001. A opção \emph{Ignore missing values} foi desativada.
 
     \item Keras (Classificação): a rede foi treinada com 3 camadas escondidas e uma função de
     ativação linear. Usou-se o otimizador Adam com 10 épocas, taxa de aprendizagem 0{,}001,
@@ -756,6 +780,9 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     \item Modelos de Regressão: a variável \texttt{test\_result} foi convertida em valores numéricos
     (0, 1, 2) com recurso ao Rule Engine.
     \begin{itemize}
+    	\item Linear Regression: foi utilizada regressão linear com omissão de linhas com valores em
+    	falta e sem valor predefinido de offset. O número de registos considerados no gráfico de
+    	dispersão foi limitado às primeiras 20 000 linhas da amostra.
         \item Simple Regression Tree: divisão binária para atributos nominais, gestão de valores em
         falta por Surrogates, profundidade máxima de 10 níveis, com mínimo de 20 000 registos por
         divisão e 200 por nó.
@@ -763,9 +790,14 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
         aprendizagem 0{,}05, divisões por ponto médio, gestão de missing values com método XGBoost.
         \item Tree Ensemble: profundidade de 10 níveis, mínimo de 10 000 registos para divisão, e
         100 para nós filho.
+        \item Gradient Boosted Trees (Regression): foram utilizados 250 modelos com profundidade
+        máxima de 2 níveis e taxa de aprendizagem fixada em 0{,}1.
         \item PMML Simple Regression Tree: profundidade até 10 níveis, divisão binária,
         \emph{missing values} tratados com XGBoost, com mínimo de 15 000 registos por divisão e 100
         por nó.
+        \item Random Forest (Regressão): foram utilizados 500 modelos base, com ativação da semente
+        aleatória estática. Não foi imposta limitação explícita à profundidade das árvores
+        nem ao tamanho mínimo dos nós, permitindo maior flexibilidade na divisão dos dados.
         \item Keras (Regressão): arquitetura idêntica à usada para classificação (1 camada de
         entrada, 3 escondidas e 1 de saída), com função de ativação linear e mesmos hiperparâmetros
         do otimizador Adam.
