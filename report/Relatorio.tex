@@ -11,6 +11,8 @@
 \usepackage{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{subcaption}
 
 \lstdefinestyle{codestyle}{
     commentstyle=\color{teal},
@@ -82,71 +84,775 @@
 
 \section{Metodologia}
 
-{\color{red} TODO}
+Para estruturar o desenvolvimento do trabalho, foi adotada a metodologia CRISP-DM (Cross
+Industry Standard Process for Data Mining). Esta metodologia mostrou ser a mais adequada para a
+abordagem que pretendida, pois estrutura o processo de análise de dados em etapas claras e
+iterativas, de modo que facilita a organização e a consistência do trabalho, mesmo quando se tratam
+de projetos com objetivos diferentes, como é este caso.
+
+De modo que, o trabalho foi desenvolvido com dois conjuntos de dados em paralelo:
+\begin{itemize}
+    \item Um \emph{dataset} de classificação, fornecido pelos docentes, com o objetivo de prever uma
+    categoria;
+    \item Um \emph{dataset} de regressão, escolhido pelo grupo, onde se pretende prever uma variável
+    contínua.
+\end{itemize}
+Apesar de se tratarem de problemas distintos, a mesma estrutura metodológica foi mantida para ambos
+os \emph{datasets}, pois considera-se que o CRISP-DM oferece a flexibilidade necessária para tratar
+diferentes tipos de problemas de forma sistemática e coerente.
+
+O presente relatório encontra-se estruturado de acordo com as diferentes fases da metodologia
+CRISP-DM, permitindo uma descrição clara e sequencial do trabalho desenvolvido em cada etapa.
 
 \section{\emph{Dataset} Atribuído}
 
-{\color{red} TODO}
+O \emph{dataset} de classificação utilizado neste projeto insere-se na área da saúde e contém
+registos hospitalares de pacientes. Cada linha representa uma ocorrência de admissão hospitalar, com
+variáveis que abrangem informações demográficas, administrativas e clínicas, como o nome do
+paciente, idade, género, tipo de admissão, hospital, médico responsável, medicação administrada,
+companhia de seguros, entre outras. O \emph{target} deste \emph{dataset} é o test\_results, que
+representa o resultado de um exame médico realizado durante o internamento e assume um de três
+possíveis valores: ``Normal'', ``Abnormal'' ou ``Inconclusive''.
+
+Este problema enquadra-se no domínio da classificação multiclasse, sendo particularmente
+relevante em contextos hospitalares, onde a antecipação do resultado de testes médicos pode ajudar
+no apoio à decisão médica, na gestão de recursos e na prioritização de cuidados.
 
 \subsection{Estudo de Negócio}
 
-{\color{red} TODO}
+O estudo de negócio tem como ponto de partida a necessidade de apoio à decisão no contexto clínico,
+mais concretamente no processo de avaliação e interpretação de resultados médicos. O objetivo
+principal consiste no desenvolvimento de um sistema que permita classificar automaticamente
+resultados clínicos, contribuindo para uma resposta mais eficiente e fundamentada por parte das
+equipas de saúde.
+
+Esse sistema poderá ser utilizado como suporte à decisão médica auxiliando na triagem e na
+prioritização de casos. A automatização deste tipo de tarefa pretende também reduzir a carga de
+trabalho dos profissionais de saúde, aumentando a consistência e rapidez no tratamento de informação
+clínica.
+
+A situação atual demonstra uma crescente pressão sobre os serviços de saúde, o que reforça a
+importância de soluções tecnológicas que possam apoiar decisões clínicas de forma rápida e fiável.
+Nesse sentido, torna-se relevante recorrer a abordagens de ciência de dados para construir modelos
+robustos que possam ser integrados em ambientes hospitalares.
+
+Foram assim definidos os seguintes objetivos: explorar diferentes métodos de classificação
+automática, identificar as abordagens mais adequadas ao problema, e avaliar a sua aplicabilidade
+prática num cenário clínico.
 
 \subsection{Análise dos Dados}
 
-{\color{red} TODO}
+Antes de iniciar qualquer processo de modelação, é essencial compreender os dados disponíveis. Esta
+secção apresenta a análise realizada sobre o \emph{dataset}, com especial atenção à sua estrutura,
+qualidade e plausibilidade clínica. O objetivo é identificar problemas, extrair padrões iniciais e
+garantir que os dados estão adequadamente preparados para as fases seguintes do projeto.
 
 \subsubsection{Análise do \emph{Dataset}}
 
-{\color{red} TODO}
+\textbf{Exploração Inicial dos Dados}
+
+No início do processo, foi realizada uma exploração detalhada do \emph{dataset} de classificação com
+o objetivo de compreender melhor a sua estrutura, identificar potenciais problemas e recolher
+informação útil para etapas futuras de preparação e modelação dos dados.
+
+Foram analisadas estatísticas descritivas, padrões de valores nulos, inconsistências nos dados e
+relações básicas entre variáveis. Verificou-se que a variável \emph{Billing Amount}, embora numérica
+por natureza, estava armazenada como string, necessitando de conversão adequada. A variável
+\emph{Age} apresentou uma distribuição entre os 13 e os 89 anos, e a variável \emph{Gender} revelou
+inconsistências semânticas, com diferentes formas de representação de género (p.e., “male”,
+“masculine”, “boy”). Também foram identificadas entradas com \emph{Medical Condition} e
+\emph{Medication} mal escritas (p.e., “obesitty” e “peniciline”), e nomes distintos para hospitais
+e médicos com variações pouco padronizadas.
+
+Foi observada a presença de valores nulos em variáveis como \emph{Insurance Provider}, \emph{Doctor}
+e \emph{Blood Type}. Em particular, os valores ausentes na \emph{Insurance Provider} levantaram
+dúvidas, pois esses pacientes apresentam, ainda assim, valores de \emph{Billing Amount}, o que
+contradiz a descrição do \emph{dataset}.
+
+Do ponto de vista temporal, foram detetadas datas inválidas (como 30 de fevereiro), exigindo uma
+validação de qualidade dos dados temporais. Apesar disso, constatou-se que todas as datas de alta
+(\emph{Discharge Date}) ocorrem após a data de admissão, o que indica consistência sequencial.
+
+Em termos de unicidade, identificou-se que apenas um paciente se repete no \emph{dataset}, sugerindo
+que a base de dados representa predominantemente admissões únicas. Além disso, observou-se uma
+regularidade interessante entre o número do quarto e o piso do hospital, embora esta relação não se
+tenha revelado relevante para a variável alvo.
+
+A matriz de correlação entre variáveis numéricas revelou valores praticamente nulos, indicando fraca
+relação linear direta entre as variáveis.
+
+\textbf{Visualização dos Dados}
+
+Com o suporte de diversas visualizações gráficas, foi obtida informação importante. Abaixo
+apresentam-se os gráficos mais relevantes acompanhados dos principais insights. Algumas imagens
+foram incluídas diretamente, enquanto outras estão disponíveis nos anexos.
+
+\begin{itemize}
+    \item \textbf{Distribuição por grupo etário (5 bins)} — A maioria dos pacientes encontra-se na
+    faixa etária entre os 29 e os 73 anos, com uma média do \emph{Billing Amount} aproximadamente
+    constante entre faixas etárias, exceto nos mais jovens, que apresentam valores ligeiramente
+    superiores.
+
+    \item \textbf{Distribuição por género, tipo sanguíneo, seguradora e medicação} — Estas variáveis
+    apresentam distribuições relativamente equilibradas, apesar de algumas inconsistências nas
+    categorias textuais.
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.65\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Average Billing Amount per Age Group5Bin.png}
+            \caption{Valor Médio de Faturação por Faixa Etária (5 Intervalos)}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.3\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Distribution per gender.png}
+            \caption{Distribuição por Género}
+        \end{subfigure}
+        \caption{Análise das Distribuições por Faixa Etária e Género}
+    \end{figure}
+
+    \item \textbf{Distribuição por tipo de admissão} — Verificou-se uma predominância clara de
+    admissões do tipo \emph{Emergency}, seguidas de \emph{Elective} e \emph{Urgent}. A admissão
+    \emph{Immediate} é bastante rara.
+
+    \item \textbf{Distribuição por condição médica} — As doenças mais frequentes são
+    \emph{Hypertension}, \emph{Diabetes}, \emph{Cancer} e \emph{Asthma}. Condições como
+    \emph{Arthritis} e \emph{Obesity} são menos comuns.
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.4\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Distribution Per Admission Type.png}
+            \caption{Distribuição por Tipo de Admissão}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.4\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Distribution per Medical Condition.png}
+            \caption{Distribuição por Condição Médica}
+        \end{subfigure}
+        \caption{Análise das Distribuições por Tipo de Admissão e Condição Médica}
+    \end{figure}
+
+    \item \textbf{Distribuição de medicação por condição médica} — Observou-se que as mesmas
+    medicações são usadas em praticamente todas as condições, levantando dúvidas sobre a
+    plausibilidade clínica dos dados.
+
+    \item \textbf{Tempo médio de internamento por condição médica} — O tempo médio de internamento é
+    bastante estável, situando-se em torno dos 15 dias independentemente da doença.
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.47\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Medical Conditions with Medication Distribution.png}
+            \caption{Distribuição de Medicação por Condição Médica}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}{0.47\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Hospitalization Time vs Medical Condition.png}
+            \caption{Tempo de Internamento por Condição Médica}
+        \end{subfigure}
+        \caption{Análise da Distribuição de Medicação e Tempo de Internamento por Condição Médica}
+    \end{figure}
+
+    \item \textbf{Média do \emph{Billing Amount} por condição médica e seguradora} — Não se
+    verificam grandes variações, sugerindo uma política de faturação uniforme. Há pequenas exceções
+    em doenças específicas, mas não significativas.
+
+    \item \textbf{Distribuição dos resultados dos testes clínicos} — A variável alvo,
+    \emph{Test Results}, encontra-se bem distribuída entre \emph{Normal}, \emph{Abnormal} e
+    \emph{Inconclusive}, com \emph{Abnormal} ligeiramente menos frequente.
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.35\textwidth}
+            \includegraphics[width=\textwidth]
+{images/Atribuido/AnaliseDados/AverageBillingAmountperInsuranceProviderforeachMedicalCondition.png}
+            \caption{Valor Médio de Faturação por Seguradora para Cada Condição Médica}
+        \end{subfigure}
+        \hspace{0.5cm}
+        \begin{subfigure}{0.35\textwidth}
+            \includegraphics[width=\textwidth]
+            {images/Atribuido/AnaliseDados/Distribution per Test Results.png}
+            \caption{Distribuição dos Resultados dos Testes}
+        \end{subfigure}
+        \caption{Análise do Valor Médio de Faturação e Distribuição dos Resultados dos Testes}
+    \end{figure}
+
+\end{itemize}
+
+Outras visualizações relevantes, como gráficos de correlação, comparações entre tempo de
+internamento e \emph{Billing Amount}, distribuição de hospitais e análise de outliers, podem ser
+consultadas nos Anexos para não comprometer a fluidez da leitura do relatório principal.
+
+\begin{multicols}{2}
+    \begin{itemize}
+        \item Distribution per Age Group (3 Bins)
+        \item Distribution per Age Group (5 Bins)
+        \item Distribution per Gender
+        \item Distribution per Blood Type
+        \item Distribution per Medical Condition
+        \item Distribution per Hospital (sem tratamento de dados)
+        \item Distribution per Hospital (com tratamento de dados)
+        \item Distribution per Insurance Provider
+        \item Distribution per Admission Type
+        \item Distribution per Medication
+        \item Distribution per Test Results
+        \item Number of Doctors per Medical Condition
+        \item Average Billing Amount per Medical Condition
+        \item Average Billing Amount per Insurance Provider
+        \item Average Billing Amount per Age Group (3 Bins)
+        \item Average Billing Amount per Age Group (5 Bins)
+        \item Hospitalization Time vs Medical Condition
+        \item Hospitalization Time vs Average Billing Amount
+        \item Recurring Medical Conditions of the Unique Patient with Multiple Admissions
+        \item Admission Types with Age Group Distribution (3 Bins)
+        \item Admission Types with Age Group Distribution (5 Bins)
+        \item Medical Conditions with Medication Distribution
+        \item Average Billing Amount per Insurance Provider for each Medical Condition (Heatmap)
+        \item Test Results for each Medical Condition
+        \item Test Results for each Medication
+        \item Test Results per Hospitalization Time
+        \item Medical Condition per Floor Number
+    \end{itemize}
+\end{multicols}
+
+\noindent
+Gráficos não incluídos diretamente no corpo do relatório por questões de espaço podem ser
+consultados nos Anexos.
 
 \subsubsection{Conclusão sobre o \emph{Dataset}}
 
-{\color{red} TODO}
+A análise do \emph{dataset} permitiu identificar não apenas problemas de qualidade de dados, mas
+também inconsistências do ponto de vista clínico e da lógica do mundo real. Estes aspetos são
+cruciais para garantir que o modelo final tenha uma aplicabilidade prática e não aprenda padrões
+irrelevantes.
+
+\textbf{Qualidade dos Dados}
+
+Foram identificadas várias questões estruturais e semânticas:
+\begin{itemize}
+    \item Erros ortográficos e variantes inconsistentes em variáveis como \emph{Medical Condition},
+    \emph{Medication}, \emph{Gender} e \emph{Hospital} afetam a fiabilidade categórica e obrigam à
+    normalização antes da modelação.
+
+    \item Valores em formato incorreto, como o \emph{Billing Amount} representado como string em vez
+    de um valor numérico, limitam imediatamente qualquer análise quantitativa.
+
+    \item Presença de datas inválidas, como ``30 de fevereiro'' ou ``31 de abril'', indicam falhas
+    no sistema de \emph{input} dos dados, o que compromete a integridade temporal da base.
+
+    \item Níveis de granularidade excessivos em campos como \emph{Doctor} e \emph{Hospital}, com
+    centenas de valores únicos, dificultam a generalização dos modelos e introduzem ruído.
+
+    \item Dados em conflito lógico, como pacientes sem seguradora mas com valores de faturação
+    registados (sendo que este valor, de acordo com a descrição, corresponde ao montante cobrado à
+    seguradora) levantam dúvidas sobre a fidelidade do registo.
+\end{itemize}
+
+\textbf{Inconsistências Clínicas com o Mundo Real}
+
+Para além de problemas estruturais, identificaram-se várias incongruências que não fazem sentido num
+contexto médico real:
+
+\begin{itemize}
+    \item Prescrição de medicamentos sem relação clara com a condição médica. A atribuição das
+    mesmas medicações a condições tão distintas como \emph{Diabetes}, \emph{Cancer} ou \emph{Asthma}
+    levanta dúvidas quanto à validade da informação. Na prática clínica, certos medicamentos têm
+    indicações muito específicas.
+
+    \item Medicamentos altamente distintos (p.e. \emph{Lipitor} e \emph{Paracetamol}) são utilizados
+    indiscriminadamente entre condições, o que não reflete prática clínica real.
+
+    \item Ausência de ligação entre gravidade da condição e tempo de internamento. Doenças crónicas
+    complexas como \emph{Cancer} têm tempos médios de internamento semelhantes a doenças como
+    \emph{Obesity}, o que não é comum na realidade hospitalar.
+
+    \item Nenhuma existe associação entre o tipo de admissão e medicação. Não se observam diferenças
+    nos tratamentos consoante o tipo de entrada — por exemplo, pacientes em estado de emergência
+    recebem os mesmos tratamentos que pacientes em admissão eletiva.
+
+    \item Distribuição igualitária de resultados clínicos por hospital, médico, tipo de admissão ou
+    medicação sugere que os resultados foram atribuídos de forma aleatória ou artificial.
+
+    \item Falta de relação entre tempo de internamento e valor da fatura. Na prática, quanto maior o
+    tempo de internamento, maior tende a ser o custo — o que aqui não se verifica, podendo indicar
+    um modelo simplificado.
+\end{itemize}
+
+A base de dados parece sintética ou gerada artificialmente, dado o padrão altamente regular em
+certas variáveis (p.e. \emph{billing amount} constante, medicamentos sem ligação à condição).
+
+Estas observações são críticas, pois qualquer modelo desenvolvido com dados incoerentes tenderá a
+aprender padrões falsos, podendo comprometer a sua utilidade prática. Assim, é fundamental tratar e
+corrigir estes aspetos antes da modelação.
 
 \subsection{Preparação dos Dados}
 
-{\color{red} TODO}
+A qualidade dos dados é um dos fatores mais determinantes no sucesso de qualquer sistema de
+aprendizagem automática. Assim, uma preparação rigorosa foi levada a cabo antes da aplicação dos
+modelos, com o objetivo de mitigar erros, reduzir ruído, preencher lacunas de informação e
+facilitar a extração de conhecimento útil. O processo foi dividido em três componentes principais:
+pré-processamento comum, preparação específica para modelação e definição da estratégia de partição
+dos dados.
 
-\subsubsection{Limpeza dos Dados}
+\subsubsection{Limpeza dos Dados (Pré-processamento)}
 
-{\color{red} TODO}
+A primeira etapa consistiu na limpeza dos dados, onde foram resolvidos problemas de consistência e
+validade dos valores presentes.
+
+Em termos de variáveis categóricas, observámos inconsistências linguísticas e ortográficas nas
+variáveis \emph{Gender}, \emph{Medical Condition} e \emph{Medication}. Termos como
+``Obesitty'', ``Penicilline'' ou variantes maiúsculas/minúsculas estavam presentes, introduzindo
+redundância e ruído nas categorias. Foi feita uma normalização destas variáveis, corrigindo os erros
+e unificando grafias, de forma a reduzir o número de categorias incorretas. Esta etapa é essencial
+para garantir que os algoritmos que dependem da contagem ou frequência de categorias (como árvores
+de decisão ou regressão logística) não sejam penalizados por erros de escrita.
+
+As variáveis temporais também apresentavam problemas. Algumas datas eram inválidas (por exemplo,
+31 de abril ou 30 de fevereiro). Estas foram ajustadas automaticamente para o último dia válido do
+respetivo mês, assegurando coerência cronológica. A variável \emph{Discharge Date}, originalmente
+armazenada como texto, foi convertida para o tipo \emph{LocalDate}, permitindo a realização de
+operações temporais (como o cálculo da duração da hospitalização).
+
+A coluna \emph{Floor} apresentava valores em falta. Foi feita a imputação com base no primeiro
+dígito do número do quarto (\emph{Room Number}), assumindo que este reflete o piso do hospital,
+visto na exploração de dados.
+
+Adicionalmente, realizou-se a capitalização padronizada de nomes e categorias, melhorando a
+legibilidade e consistência textual. A variável \emph{Pill Form} foi removida, dado que
+apresentava apenas um valor em todo o conjunto de dados, sendo, portanto, não discriminativa e
+não útil para as previsões.
+
+No que diz respeito à variável \emph{Billing Amount}, foi efetuada a conversão para tipo numérico,
+com a exclusão de valores negativos, os quais são logicamente inconsistentes num contexto de
+faturação hospitalar. Este tipo de verificação ajuda a preservar a integridade semântica dos dados
+numéricos.
+
+Por fim, tentou-se normalizar os nomes dos hospitais. Apesar disso, verificou-se uma elevada
+dispersão e pouca padronização, o que, aliado à baixa frequência de repetição de entradas
+consistentes, levou à conclusão de que a variável \emph{Hospital} continha demasiado ruído para
+ser útil, tendo sido removida em vários modelos.
 
 \subsubsection{Construção dos Dados}
 
-{\color{red} TODO}
+A criação de variáveis derivadas visou extrair conhecimento implícito e enriquecer o conjunto de
+dados com atributos mais informativos.
+
+Foi criada a variável \emph{Hospitalization Time}, definida como a diferença entre
+\emph{Admission Date} e \emph{Discharge Date}, permitindo quantificar o tempo de permanência
+hospitalar. Esta informação é relevante para múltiplos objetivos, como a estimativa de custos, a
+gravidade de casos clínicos, ou a complexidade do tratamento.
+
+Em algumas abordagens, aplicou-se \textit{binning} tanto a esta variável como ao
+\emph{Billing Amount}, com o intuito de reduzir a sensibilidade a \emph{outliers} e facilitar a
+generalização de modelos baseados em regras (como árvores ou Naive Bayes). A discretização é
+particularmente útil quando se pretende captar padrões não-lineares ou eliminar ruído extremo.
+
+Um caso particular de construção de dados envolveu a estimativa da idade nos casos em que esta se
+encontrava em falta. Criou-se uma variável auxiliar com a data de nascimento (a partir da idade
+conhecida), permitindo recalcular a idade quando necessário. Após a imputação, a variável auxiliar
+foi eliminada, evitando redundâncias ou colinearidade. Esta abordagem é preferível à imputação com
+média, uma vez que explora a relação lógica entre variáveis temporais, aumentando a precisão da
+inferência.
 
 \subsubsection{Integração dos Dados}
 
-{\color{red} TODO}
+Na fase de integração, foram tomadas decisões quanto ao tipo de codificação das variáveis
+categóricas, com o objetivo de otimizar a compatibilidade com os algoritmos de aprendizagem
+utilizados.
+
+Variáveis como \emph{Blood Type}, \emph{Medical Condition}, \emph{Insurance Provider},
+\emph{Admission Type} e \emph{Medication} foram, em algumas abordagens, alvo de
+\emph{one-hot encoding}, que permite representar categorias de forma binária e não ordinal. Esta
+técnica é especialmente relevante para modelos lineares e redes neuronais, que não conseguem
+interpretar relações ordinais em variáveis categóricas.
+
+Em outros contextos, variáveis como \emph{Gender} e \emph{Admission Type} foram convertidas para
+representação numérica simples. Essa escolha foi feita quando se pretendia maior simplicidade
+computacional ou quando os algoritmos em causa conseguiam lidar com codificação ordinal.
+
+As variáveis numéricas foram normalizadas em várias abordagens dependendo do modelo. Esta etapa é
+fundamental para algoritmos sensíveis à escala (como redes neuronais), prevenindo que variáveis com
+maiores amplitudes dominem o processo de aprendizagem.
+
+Adicionalmente, procedeu-se à remoção de \emph{outliers}, de forma a reduzir a influência de valores
+extremos, que poderiam desvirtuar a aprendizagem e afetar negativamente a generalização do modelo.
+A remoção foi realizada com base em métodos estatísticos, como o intervalo interquartil ou limites
+baseados em desvio padrão.
 
 \subsubsection{Seleção de Dados}
 
-{\color{red} TODO}
+A seleção de dados focou-se na escolha cuidadosa de variáveis relevantes e no tratamento de valores
+em falta de forma informada.
+
+As variáveis \emph{Name}, \emph{Doctor} e \emph{Hospital} foram removidas em diversas
+abordagens, por representarem dados de alta cardinalidade, pouco generalizáveis e com risco elevado
+de \emph{overfitting}. Além disso, são variáveis que introduzem viés sem contributo real para a
+previsão dos modelos.
+
+Valores em falta foram imputados utilizando diferentes estratégias adaptadas ao tipo de variável:
+\begin{itemize}
+    \item Média (para variáveis numéricas contínuas), reduzindo o impacto da perda de informação.
+    \item Valor mais frequente (para \emph{Medication}), assumindo que o valor mais comum representa
+    um caso plausível em contexto clínico.
+    \item Valor seguinte na base de dados (em \emph{Insurance Provider}), aproveitando a proximidade
+    temporal ou lógica de registos adjacentes.
+    \item Para \emph{Blood Type}, foi utilizado o valor mais frequente na população mundial
+    (\emph{O+}), como imputação informada.
+\end{itemize}
+
+Nos dados de treino, aplicaram-se técnicas de balanceamento, como \emph{undersampling} (amostragem
+subrepresentada) e \emph{oversampling} (amostragem super-representada), incluindo o uso de
+\emph{SMOTE}
+
+Nos dados de treino, aplicaram-se técnicas de balanceamento, como  \emph{undersampling}
+(\emph{equal size sampling}) e \emph{oversampling} (\emph{SMOTE} - Synthetic Minority Over-sampling
+Technique) em diversos modelos, com o objetivo de mitigar problemas de classes desiquilibradas,
+neste caso a classe \emph{Inconclusive}. Estas técnicas foram aplicadas exclusivamente aos dados de
+treino, para evitar a introdução de viés nos dados de teste e garantir uma avaliação imparcial dos
+modelos.
+
+\subsubsection{Partição dos Dados}
+
+A avaliação robusta dos modelos foi assegurada através da utilização de três estratégias de partição
+distintas:
+
+\begin{itemize}
+    \item Partição fornecida: Usou-se a divisão disponibilizada pelos docentes, composta por
+    conjuntos fixos de treino e teste. Esta abordagem permite uma avaliação direta com base na
+    proposta inicial.
+
+    \item Partição com \emph{hold-out validation}: Foi realizada uma partição aleatória dos dados em
+    treino e teste utilizando o nodo \emph{Partitioning}, que implementa a técnica de
+    \emph{hold-out validation}. Tem uma \emph{seed} fixa para garantir a reprodutibilidade das
+    experiências e assegurar que todos os modelos são comparados com exatamente os mesmos
+    subconjuntos de dados, eliminando a variabilidade introduzida pelo processo de divisão.
+
+    \item Validação cruzada (\emph{cross-validation}): Aplicou-se a validação cruzada utilizando o
+    nodo \emph{X-Partitioner}, com um número variável de \emph{folds} entre 3 e 20, ajustado
+    conforme a complexidade e o tempo de execução dos modelos. Esta abordagem fornece uma estimativa
+    mais robusta da performance média dos modelos, ao reduzir a variância introduzida por uma única
+    partição. A \emph{seed} foi novamente fixada no \emph{X-Partitioner} para manter a consistência
+    entre execuções.
+\end{itemize}
+
+Estas três abordagens permitem equilibrar a fidelidade à proposta inicial com uma avaliação
+estatisticamente sólida e reprodutível, adaptando-se às limitações práticas de cada algoritmo.
 
 \subsection{Modelação}
 
-{\color{red} TODO}
+Nesta secção, irão ser abordadas as técnicas de modelação aplicadas ao problema, justificando as
+escolhas feitas, avaliando os resultados obtidos e detalhando o processo de afinação de
+hiperparâmetros. Ainda que o objetivo principal do projeto seja um problema de classificação, para
+efeitos de comparação e exploração académica aplicámos também modelos de regressão e
+\emph{clustering}.
 
 \subsubsection{Seleção de Técnicas de Modelação}
 
-{\color{red} TODO}
+A escolha dos modelos teve como base a diversidade de abordagens e a possibilidade de comparar
+metodologias distintas sobre o mesmo conjunto de dados. Consideraram-se técnicas mais interpretáveis
+,como árvores de decisão, e outras mais complexas, como redes neuronais e \emph{ensemble methods}.
+
+\paragraph{Modelos de Classificação}
+
+\begin{itemize}
+    \item Decision Tree: Modelo simples e interpretável, útil para compreender a hierarquia de
+    decisões baseada nas variáveis. Permite visualizar regras explícitas e identificar os atributos
+    mais relevantes.
+    \item Multilayer Perceptron (MLP): Rede neuronal com múltiplas camadas que captura relações não
+    lineares nos dados, especialmente útil em datasets complexos.
+    \item Probabilistic Neural Network (PNN): Baseado em estimativas de densidade de probabilidade,
+    é robusto a ruído e útil em problemas com múltiplas classes.
+    \item K-Nearest Neighbors (KNN): Algoritmo baseado em instâncias que classifica um ponto com
+    base na proximidade aos vizinhos mais próximos. Não requer treino explícito, sendo simples e
+    eficaz.
+    \item Tree Ensemble: Combina várias árvores para melhorar a robustez e generalização do modelo.
+    Mitiga o sobreajuste característico de árvores individuais.
+    \item Logistic Regression: Modelo estatístico clássico para classificação binária e multiclasse.
+    \item Fuzzy Rule Learner e Random Forest: Utilizado para lidar com valores em falta,
+    aproveitando a capacidade do Fuzzy Logic de lidar com incerteza e a robustez do Random Forest em
+    classificações gerais.
+    \item H2O Gradient Boosting Machine (GBM): Técnica de ensemble baseada em \emph{boosting}, que
+    corrige erros iterativamente, adequada para maximizar performance de previsão.
+\end{itemize}
+
+\paragraph{Modelos de Regressão}
+
+Para efeitos comparativos, o atributo \textit{test\_result} foi mapeado para valores numéricos (0, 1
+, 2), permitindo aplicar modelos de regressão:
+
+\begin{itemize}
+    \item Simple Regression Tree e PMML Regression Tree: Versões adaptadas de árvores de decisão
+    para regressão. Permitem modelar de forma simples relações entre variáveis.
+    \item PMML Gradient Boosted Trees: Usado pela sua capacidade de prever com maior precisão devido
+    à combinação iterativa de modelos fracos.
+    \item Tree Ensemble: Variante regressiva do modelo de ensemble de árvores.
+    \item Keras (Rede Neural): Arquitetura densa com várias camadas escondidas, ativação linear,
+    permitindo modelar relações contínuas nos dados.
+\end{itemize}
+
+\paragraph{Modelos de Clustering}
+
+Por fim, foram aplicadas técnicas não supervisionadas para tentar descobrir agrupamentos naturais
+nos dados e explorar possíveis padrões não evidentes:
+
+\begin{itemize}
+    \item K-Medoids: Variante mais robusta do K-Means, resistente a outliers. Utilizámos diversas
+    métricas de distância (Manhattan, Cosine).
+    \item K-Means: Algoritmo clássico de \emph{clustering}, útil para dados com agrupamentos bem
+    definidos.
+    \item Fuzzy C-Means: Técnica de clustering que permite associação parcial de pontos a múltiplos
+    clusters, sendo especialmente útil para lidar com incertezas.
+\end{itemize}
+
+Foi desenvolvida uma \emph{pipeline} para determinar o melhor valor de $k$, utilizando métricas como
+o coeficiente de silhueta e a soma dos erros quadráticos dentro dos clusters. No entanto, os valores
+obtidos foram muito próximos entre si, dificultando a escolha de um valor ideal de $k$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/Atribuido/Modelos/pipeline.png}
+    \caption{Determinação do Número de \emph{Clusters}}
+\end{figure}
+
+Além da versão com $k=3$, também foi aplicado \emph{clustering} com $k=2$, assumindo que os testes
+\textit{Inconclusive} pudessem corresponder na realidade a casos \textit{Abnormal}, hipótese
+reforçada pelos resultados do Fuzzy C-Means.
 
 \subsubsection{Avaliação de Modelos}
 
-{\color{red} TODO}
+\paragraph{Classificação}
+
+A avaliação baseou-se nas métricas de \emph{accuracy}, \emph{precision} e \emph{recall},
+sendo o KNN com validação cruzada o modelo com um melhor desempenho geral (accuracy de 45,42\%,
+precision de 39,11\% e recall de 37,84\%). Outros modelos como o Random Forest e o Tree Ensemble
+também demonstraram desempenhos competitivos, embora com lacunas nos dados de precisão/\emph{recall}
+em alguns casos.
+
+Apesar de os valores absolutos de \emph{accuracy} não serem elevados, é importante contextualizar os
+resultados face ao desbalanceamento e complexidade dos dados. Modelos baseados em ensemble como o
+Random Forest tendem a ser mais robustos, mas modelos simples como KNN também se mostraram eficazes.
+
+\paragraph{Regressão}
+
+Nenhum dos modelos de regressão atingiu valores expressivos de $R^2$, ficando todos próximos de 0
+(máximo observado: 0,003). Isto indica que a variável numérica atribuída ao \textit{test\_result}
+não apresenta uma relação linear significativa com os previsores. Ainda assim, o modelo com menor
+erro absoluto foi o Keras (MAE de 0,332 e RMSE de 0,387).
+
+\paragraph{Clustering}
+
+A métrica de avaliação foi a \emph{accuracy} da associação dos \emph{clusters} às classes reais. Os
+modelos com $k=2$ mostraram melhor desempenho, em particular o Fuzzy C-Means com uma accuracy de
+53,51\%. Isto reforça a hipótese de que os testes ``Inconclusive'' podem ser mais próximos dos casos
+``Abnormal'', como os resultados de \emph{clustering} sugerem pela concentração em apenas dois
+agrupamentos.
 
 \subsubsection{\emph{Tuning} de Hiperparâmetros}
 
-{\color{red} TODO}
+Os hiperparâmetros de cada modelo foram ajustados com base no conhecimento empírico, iteração
+experimental e validação cruzada. Segue-se um resumo detalhado dos principais ajustes realizados:
+
+\begin{itemize}
+    \item Decision Tree: foi utilizado o índice de Gini como critério de divisão, com métodos de
+    \emph{pruning} como MDL e Reduced Error para controlar o sobreajuste. Foi imposta uma limitação
+    mínima de 50 registos por nó, e a variável ``Medical Condition'' foi forçada como coluna de
+    divisão inicial (root split). Utilizou-se ainda \emph{average split point} para atributos
+    contínuos e paralelização com 20 \emph{threads}.
+
+    \item PNN (Probabilistic Neural Network): aplicou-se imputação média para valores em falta. Os
+    parâmetros $\theta^-$ e $\theta^+$ foram ajustados para 0{,}1 e 0{,}4 respetivamente,
+    controlando a propagação da probabilidade. Ativou-se a opção \textit{shrink after commit} para
+    reduzir o tamanho da rede após treino.
+
+    \item KNN: consideraram-se 50 vizinhos mais próximos, com atribuição de peso inversamente
+    proporcional à distância, o que melhora a robustez perante ruído e distribuições não uniformes.
+
+    \item Tree Ensemble e Random Forest: a profundidade das árvores foi limitada a 50 níveis para
+    evitar sobreajuste. O critério de divisão usado foi o ganho de informação (information gain
+    ratio). Excluíram-se colunas sem informação e utilizou-se divisão média para atributos nominais.
+    Para a Random Forest (no modelo híbrido com Fuzzy), usaram-se 100 modelos base.
+
+    \item Logistic Regression: utilizou-se regularização L1 (Laplace) com variância de 0{,}5,
+    solver \emph{Stochastic Average Gradient} com estratégia de \emph{Line Search}, até um máximo de
+    5000 épocas. A categoria de referência foi ``Normal'' e foram calculadas estatísticas dos
+    coeficientes.
+
+    \item Fuzzy Rule Learner + Random Forest: o modelo fuzzy usou imputação por incorporação de
+    \emph{missing values}, função de normalização Min/Max (FuzzyNorm), e redução por
+    VolumeBorderBased. O modelo Random Forest subsequente compensou falhas do modelo fuzzy na
+    previsão de valores em falta.
+
+    \item H2O Gradient Boosting Machine: foram usados 100 modelos com profundidade de 10 níveis,
+    taxa de aprendizagem de 0{,}1 e mínimo de 10 observações ponderadas por nó. A melhoria relativa
+    mínima por divisão foi 0{,}0001. A taxa de amostragem por árvore e por nível foi 1, sem
+    alteração relativa por nível.
+
+    \item Keras (Classificação): a rede foi treinada com 3 camadas escondidas e uma função de
+    ativação linear. Usou-se o otimizador Adam com 10 épocas, taxa de aprendizagem 0{,}001,
+    beta1=0{,}9, beta2=0{,}999 e epsilon=1e-8. O tamanho do \emph{batch} foi 100, com mistura dos
+    dados antes de cada época.
+
+    \item Modelos de Regressão: a variável \texttt{test\_result} foi convertida em valores numéricos
+    (0, 1, 2) com recurso ao Rule Engine.
+    \begin{itemize}
+        \item Simple Regression Tree: divisão binária para atributos nominais, gestão de valores em
+        falta por Surrogates, profundidade máxima de 10 níveis, com mínimo de 20 000 registos por
+        divisão e 200 por nó.
+        \item PMML Gradient Boosted Trees: 100 modelos, profundidade máxima de 5 níveis, taxa de
+        aprendizagem 0{,}05, divisões por ponto médio, gestão de missing values com método XGBoost.
+        \item Tree Ensemble: profundidade de 10 níveis, mínimo de 10 000 registos para divisão, e
+        100 para nós filho.
+        \item PMML Simple Regression Tree: profundidade até 10 níveis, divisão binária,
+        \emph{missing values} tratados com XGBoost, com mínimo de 15 000 registos por divisão e 100
+        por nó.
+        \item Keras (Regressão): arquitetura idêntica à usada para classificação (1 camada de
+        entrada, 3 escondidas e 1 de saída), com função de ativação linear e mesmos hiperparâmetros
+        do otimizador Adam.
+    \end{itemize}
+
+    \item Modelos de Clustering:
+    \begin{itemize}
+        \item K-Medoids: testaram-se as distâncias Manhattan e Cosine, com tamanho de bloco de 500 e
+        limite de 2 iterações, com deteção de distâncias assimétricas.
+        \item K-Means: inicialização aleatória, \emph{hilite mapping} ativado, e limite de 10 000
+        iterações.
+        \item Fuzzy c-Means: até 99 iterações, \emph{fuzzifier} = 2, geração de cluster de ruído
+        ativada, delta automático, lambda = 0{,}1 e cálculo de medidas de qualidade dos
+        \emph{clusters}.
+    \end{itemize}
+\end{itemize}
 
 \subsection{Avaliação}
 
-{\color{red} TODO}
+\subsection{Avaliação}
+
+A avaliação dos modelos desenvolvidos foi feita com base em métricas apropriadas para cada tipo de
+tarefa de aprendizagem automática:
+
+\begin{itemize}
+    \item \textbf{Classificação}: recorreu-se à \emph{accuracy}, \emph{precision} e \emph{recall},
+    dada a natureza categórica da variável \texttt{test\_result}.
+    \item \textbf{Regressão}: usaram-se métricas como o coeficiente de determinação ($R^2$), o
+    \emph{Mean Absolute Error (MAE)}, o \emph{Mean Squared Error (MSE)} e o
+    \emph{Root Mean Squared Error (RMSE)}, embora esta abordagem se tenha revelado
+    pouco adequada.
+    \item \textbf{Clustering}: usou-se uma abordagem de avaliação indireta, comparando os
+    \emph{clusters} obtidos com as categorias existentes, com recurso também a \emph{accuracy},
+    \emph{precision} e \emph{recall}.
+\end{itemize}
+
+Para garantir uma avaliação mais robusta, os modelos foram testados com 3 tipos de partições dos
+dados sempre que possível, minimizando os efeitos da variabilidade nos dados. A seleção final dos
+melhores modelos teve em conta o compromisso entre desempenho e complexidade.
+
+Apesar de terem sido aplicados diversos algoritmos e abordagens, os resultados obtidos indicam que o
+\emph{dataset} apresenta desafios significativos para a modelação preditiva. A maioria dos modelos
+não alcançou níveis de desempenho particularmente elevados, com a melhor \emph{accuracy} nos modelos
+de classificação a situar-se abaixo dos 50\%.
+
+Foram identificadas várias limitações que afetaram o processo de avaliação:
+
+\begin{itemize}
+    \item Qualidade dos dados: O \emph{dataset} contém uma proporção significativa de valores em
+    falta, ruído e possíveis erros de anotação. Estes fatores dificultam a aprendizagem de padrões
+    consistentes e prejudicam a generalização dos modelos.
+    \item Distribuição da variável-alvo: A presença da classe \emph{Inconclusive} levanta dúvidas
+    quanto à sua validade como categoria real. A sua ambiguidade pode introduzir incerteza nos
+    modelos, tanto supervisionados como não supervisionados.
+    \item Relações não lineares e complexas: A relação entre os atributos clínicos e o resultado do
+    teste parece depender de interações que nem todos os algoritmos conseguem capturar eficazmente.
+    \item Limitações da abordagem de regressão: A tentativa de transformar a variável-alvo em
+    valores contínuos revelou-se inadequada, pois não existe uma relação linear clara entre as
+    classes.
+\end{itemize}
+
+Em suma, embora os modelos de classificação tenham conseguido identificar padrões relevantes com
+algum grau de sucesso, os resultados obtidos devem ser interpretados com cuidado. A
+\emph{performance} limitada reflete, em grande parte, a qualidade e estrutura do próprio
+\emph{dataset}, mais do que falhas nos modelos utilizados. Assim, qualquer aplicação prática destes
+modelos exigiria uma análise mais aprofundada e, idealmente, dados de maior qualidade.
 
 \subsection{Análise de Resultados}
 
-{\color{red} TODO}
+Com base na avaliação realizada, passamos a uma análise detalhada dos resultados obtidos pelos
+diferentes tipos de modelos implementados. Esta análise visa compreender melhor o desempenho
+individual de cada abordagem, identificar os principais fatores que influenciaram os resultados e
+discutir as suas implicações para o problema em estudo.
+
+Assim, os resultados obtidos variaram significativamente entre os diferentes tipos de modelos,
+refletindo a adequação (ou falta dela) das técnicas aplicadas ao problema em causa.
+
+\paragraph{Modelos de Regressão: desempenho fraco e falta de adequação}
+
+Os modelos de regressão apresentaram desempenhos fracos, com valores de $R^2$ consistentemente
+próximos de zero (entre -0{,}006 e 0{,}002), o que indica que nenhum dos modelos foi capaz de
+explicar a variabilidade da variável \texttt{test\_result}. As métricas de erro (MAE, MSE e RMSE)
+mantiveram-se quase constantes entre os modelos, sugerindo que todos eles convergiram para soluções
+muito semelhantes e pouco informativas.
+
+Esta fraca performance pode ser atribuída a vários fatores:
+
+\begin{itemize}
+    \item A variável-alvo representa categorias qualitativas e não valores contínuos. Apesar da
+    transformação em valores numéricos (0, 1, 2), a semântica entre estes valores não é linear.
+    \item A presença de valores artificiais ou ruidosos, como o \emph{Inconclusive}, pode ter
+    introduzido distorção nos dados.
+    \item A relação entre os atributos e a variável-alvo parece ser não linear e dependente de
+    múltiplas interações, algo que os modelos de regressão simples não conseguem capturar
+    eficazmente.
+\end{itemize}
+
+Em suma, os modelos de regressão, embora úteis para fins académicos, não são apropriados para este
+tipo de problema.
+
+\paragraph{Modelos de Classificação: desempenho superior e identificação de padrões}
+
+Os modelos de classificação apresentaram desempenhos muito superiores aos de regressão. O
+top 10 de modelos mostra que, embora longe da perfeição, os melhores modelos conseguiram extrair
+padrões úteis e distinguir classes com alguma eficácia.
+
+O modelo com melhor performance foi o \textbf{K-Nearest Neighbors (KNN)} com validação cruzada, com
+uma \emph{accuracy} de 45{,}42\%. Outros modelos com bons resultados incluem as Random Forests e os
+Tree Ensembles. Estes resultados podem ser explicados pelas seguintes razões:
+
+\begin{itemize}
+    \item O KNN baseia-se na distância entre instâncias, captando bem padrões locais, o que é útil
+    quando existem grupos de pacientes com perfis semelhantes.
+    \item Os métodos ensemble, como Random Forests e Gradient Boosting, são robustos a ruído, lidam
+    bem com dados mistos e captam interações complexas.
+    \item O modelo híbrido Fuzzy Rule Learner + Random Forest mostrou-se eficaz ao combinar regras
+    fuzzy para tratar incerteza e valores em falta com a capacidade de previsão dos modelos de
+    floresta.
+\end{itemize}
+
+Estes resultados sugerem que os modelos de classificação conseguem efetivamente captar relações
+relevantes entre os atributos clínicos e o resultado do teste.
+
+\textbf{!Colocar aqui tabela com o top10 depois de estar finalizada!}
+
+\paragraph{\emph{Clustering}}
+
+Embora os modelos de \emph{clustering} sejam não supervisionados, os seus resultados foram avaliados
+através da comparação com os valores conhecidos. Inicialmente foi analisado o valor ideal de $k$ com
+recurso ao coeficiente de silhueta, mas os valores obtidos foram inconclusivos, levando ao teste com
+$k=3$ (correspondente às 3 classes originais) e $k=2$ (fundindo \emph{Inconclusive} com
+\emph{Abnormal}).
+
+Os resultados foram mais expressivos para $k=2$, com modelos como o Fuzzy c-Means e com o
+K-Medoids a obterem \emph{accuracy} à volta dos 53\%. Isto suporta a hipótese de que a categoria
+\emph{Inconclusive} pode corresponder a casos de \emph{Abnormal} mal classificados ou com dados em
+falta.
+
+Apesar dos desafios do dataset, como dados em falta, ruído e possíveis erros de anotação, foi
+possível obter bons modelos de classificação. A regressão, como esperado, revelou-se uma abordagem
+pouco adequada.
 
 \section{\emph{Dataset} Escolhido}
 
@@ -223,5 +929,192 @@
 \begin{thebibliography}{9}
 \end{thebibliography}
 \endgroup
+
+\begingroup
+\section{Anexos}
+\renewcommand{\section}[2]{}
+
+\subsection{\emph{Dataset} Atribuído}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Admission Types with Age Group Distribution (3 Bins).png}
+        \caption{Tipos de Admissão com Distribuição por Faixa Etária (3 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Admission Types with Age Group Distribution (5 Bins).png}
+        \caption{Tipos de Admissão com Distribuição por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Insurance Provider.png}
+        \caption{Valor Médio de Faturação por Seguradora}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+{images/Atribuido/AnaliseDados/AverageBillingAmountperInsuranceProviderMedicalConditionHeatMap.png}
+        \caption{Valor Médio de Faturação por Seguradora para Cada Condição Médica (Mapa de Calor)}
+    \end{subfigure}
+    \caption{Análise dos Valores de Faturação por Seguradora}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Age Group5Bin.png}
+        \caption{Valor Médio de Faturação por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Average Billing Amount per Medical Condition.png}
+        \caption{Valor Médio de Faturação por Condição Médica}
+    \end{subfigure}
+    \caption{Análise dos Valores Médios de Faturação por Faixa Etária e Condição Médica}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per age group.png}
+        \caption{Distribuição por Faixa Etária (3 Intervalos)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per age group5Bin.png}
+        \caption{Distribuição por Faixa Etária (5 Intervalos)}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Faixa Etária}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Hospital with data treatment.png}
+        \caption{Distribuição por Hospital (com Tratamento de Dados)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Hospital without data treatment.png}
+        \caption{Distribuição por Hospital (sem Tratamento de Dados)}
+    \end{subfigure}
+    \caption{Comparação das Distribuições por Hospital com e sem Tratamento de Dados}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Blood Type.png}
+        \caption{Distribuição por Tipo Sanguíneo}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.35\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Insurance Provider.png}
+        \caption{Distribuição por Seguradora}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Tipo Sanguíneo e Seguradora}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Medical Condition.png}
+        \caption{Distribuição por Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Distribution per Medication.png}
+        \caption{Distribuição por Medicação}
+    \end{subfigure}
+    \caption{Análise das Distribuições por Condição Médica e Medicação}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Hospitalization Time vs Average Billing Amount.png}
+        \caption{Tempo de Internamento vs Valor Médio de Faturação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Hospitalization Time vs Medical Condition.png}
+        \caption{Tempo de Internamento vs Condição Médica}
+    \end{subfigure}
+    \caption{Análise do Tempo de Internamento em Relação ao Valor de Faturação e Condição Médica}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Medical Conditions with Medication Distribution.png}
+        \caption{Condições Médicas com Distribuição de Medicação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Medical Conditon per Floor Number.png}
+        \caption{Condição Médica por Número do Andar}
+    \end{subfigure}
+    \caption{Análise das Condições Médicas com Distribuição de Medicação e Número do Andar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Number of doctors per Medical Condition.png}
+        \caption{Número de Médicos por Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+{images/Atribuido/AnaliseDados/RecurringMedicalConditionsUniquePatientwithMultipleAdmissions.png}
+        \caption{Condições Médicas Recorrentes do Paciente Único com Múltiplas Admissões}
+    \end{subfigure}
+    \caption{Análise de Médicos e Condições Médicas Recorrentes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results for each Medical Condition.png}
+        \caption{Resultados dos Testes para Cada Condição Médica}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results for each Medication.png}
+        \caption{Resultados dos Testes para Cada Medicação}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/Test Results per Hospitalization Time.png}
+        \caption{Resultados dos Testes por Tempo de Internamento}
+    \end{subfigure}
+\caption{Análise dos Resultados dos Testes por Condição Médica, Medicação e Tempo de Internamento}
+\end{figure}
 
 \end{document}
