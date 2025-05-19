@@ -655,10 +655,10 @@ Para efeitos comparativos, o atributo \textit{test\_result} foi mapeado para val
     \item Tree Ensemble: Variante regressiva do modelo de ensemble de árvores.
     \item Random Forest (Regression): Modelo de \emph{ensemble} baseado em múltiplas árvores de
     decisão treinadas sobre subconjuntos aleatórios dos dados. Oferece boa generalização e é
-    resistente ao sobreajuste, sendo eficaz em problemas com relações complexas entre variáveis
-    contínuas.
-    \item Keras (Rede Neural): Arquitetura densa com várias camadas escondidas, ativação linear,
-    permitindo modelar relações contínuas nos dados.
+    resistente ao \emph{overfitting}, sendo eficaz em problemas com relações complexas entre
+        variáveis contínuas.
+    \item Keras: ferramenta para criação de redes neuronais com um grau de personalização muito
+        elevado, apesar de apresentar elevados tempos de treino.
 \end{itemize}
 
 \begin{figure}[H]
@@ -965,67 +965,420 @@ pouco adequada.
 
 \section{\emph{Dataset} Escolhido}
 
-{\color{red} TODO}
+Um dos objetivos deste trabalho prático foi a escolha de um \emph{dataset} que complementasse o
+\emph{dataset} atribuído, e permitisse a exploração de muitos outros conceitos da UC. Escolheu-se
+o \emph{dataset ``Perth House Prices''}
+\footnote{\url{https://www.kaggle.com/datasets/syuzai/perth-house-prices}},
+que pode ser utilizado para resolver um problema de regressão: determinar o preço de uma casa com
+base nas suas características. Neste \emph{dataset}, cada registo corresponde à venda de uma casa na
+área metropolitana de Perth, na Austrália. O autor do \emph{dataset} afirma que os dados foram
+obtidos por \emph{web scraping} de uma plataforma para consulta destes dados, e integrados com dados
+de outras fontes para \emph{feature engineering}.
+
+Este \emph{dataset} complementa o \emph{dataset} atribuído pela equipa docente em vários aspetos,
+motivos pelos quais foi escolhido. Em primeiro lugar, permite explorar um problema de regressão, ao
+contrário de um problema de classificação. Mesmo assim, este \emph{dataset} também foi utilizado
+para a resolução de um problema de classificação: com base na localização de um casa (colunas
+\texttt{LATITUDE} e \texttt{LONGITUDE}), determinar o subúrbio (\texttt{SUBURB}) em que se localiza.
+Este problema é semelhante ao problema \emph{moon-not moon}, resolvido nas aulas práticas, mas com
+um número muito elevado de classes. Os dois \emph{datasets} também são diferentes na medida em que o
+\emph{dataset} escolhido permite explorar em maior detalhe o preenchimento de \emph{missing values}.
 
 \subsection{Estudo de Negócio}
 
-{\color{red} TODO}
+Na indústria imobiliária, é de grande importância haver uma forma de, com base nas características
+de uma habitação, determinar o seu preço: os agentes imobiliários devem saber por quanto serão
+capazes de vender uma casa e ainda terem clientes. Caso o preço seja demasiado elevado, a casa
+demorará muito a ser vendida, ou poderá nem ser vendida de todo. Caso o preço seja demasiado baixo,
+o agente imobiliário não estará a lucrar tanto como poderia. Logo, este problema de determinar o
+preço de venda de uma habitação é muito útil num contexto real, e merece ser explorado.
 
 \subsection{Análise dos Dados}
 
-{\color{red} TODO}
+É necessário compreender os dados do \emph{dataset} para estes poderem ser tratados, e só depois
+utilizados para treinar modelos. Nesta secção, apresenta-se o processo de análise de dados, como
+foi feito e os resultados que dele se obtiveram.
 
 \subsubsection{Análise do \emph{Dataset}}
 
-{\color{red} TODO}
+Durante uma simples análise inicial do \emph{dataset} (como o nó \emph{Statistics View}),
+descobriu-se que o tipo incorreto tinha sido atribuído aos atributos \texttt{GARAGE},
+\texttt{BUILD\_YEAR}, e \texttt{DATE\_SOLD}: todos eram do tipo \emph{string}, apesar dos primeiros
+dois deverem ser inteiros, e o último uma data.
+
+Começou-se por investigar este problema em relação aos inteiros, filtrando os registos que não
+obedeciam à expressão regular \texttt{[0-9]+}, e vendo a lista de valores que estes podiam assumir.
+Verificou-se que, tanto em \texttt{GARAGE} como em \texttt{BUILD\_YEAR}, a \emph{string}
+\texttt{NULL} era utilizada para representar \emph{missing values}, fazendo com que o atributo não
+fosse interpretado como um inteiro. Para a restante análise de dados, converteram-se estes valores
+para inteiros. Em relação a \texttt{DATE\_SOLD}, não foram encontrados valores que não
+correspondessem à estrutura \texttt{MM-AAAA}, mas este valor não foi interpretado como uma data
+devido à falta de informação sobre dias. Para a restante análise de dados, cada data foi decomposta
+no seu mês e nseu ano.
+
+Como a \emph{string} \texttt{NULL} poderia ser utilizada para representar \emph{missing values} de
+outros atributos, procuram-se registos onde \texttt{ADDRESS}, \texttt{SUBURB}, \texttt{NEAREST\_STN}
+ou \texttt{NEAREST\_SCH} assumissem este valor, mas nenhum foi encontrado.
+
+Também se procuraram datas inválidas, ou seja, com meses fora do intervalo $[0,12]$ e anos
+inferiores a 1829 (data de fundação da cidade), mas nenhuma foi encontrada. Do mesmo modo,
+analisaram-se os extremos dos valores de cada atributo com o nó \emph{Statistics View}, mas não se
+encontrou nenhum outro valor inválido.
+
+À procura de inconsistências, verificou-se se existiam casas com a mesma morada, que é suposto ser
+única, e confirmou-se que isso acontece em alguns casos. No entanto, estas apresentam
+características completamente diferentes, não se podendo justificar como a mesma casa a ser vendida
+em datas diferentes. Manualmente, no Google Maps, procurou-se saber se existiam várias ruas com o
+mesmo nome e, para os testes feitos, nenhuma foi encontrada. Logo, para efeitos de tratamento de
+dados, visto que são poucos os registos nesta circunstância, estes dados serão considerados como
+inválidos. No entanto, note-se que o processo de verificação de existência de ruas com o mesmo nome
+poderia ser automatizado com um \emph{dataset} para o efeito.
+
+Também foi feita uma análise de correlação entre os atributos, da qual se podem tirar algumas
+conclusões:
+
+\begin{itemize}
+    \item Quanto maior o número de quartos, maior tende a ser o número de casas de banho;
+    \item Quando maior o número de quartos (e casas de banho), maior tende a ser a área de uma casa;
+    \item Quanto maior a área do piso de uma casa, maior o seu preço;
+    \item Quanto maior a distância de uma casa ao CBD, menor o seu preço;
+    \item Quando melhor a escola mais próxima de uma casa (menor \emph{ranking}), menor o seu preço;
+        Este fator também é influenciado pelas melhores escolas estarem mais próximas do CBD.
+    \item \ldots
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/matrix_linear_correlation.png}
+        \caption{Matriz de correlação linear.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/matrix_rank_correlation.png}
+        \caption{Matriz de \emph{ranked correlation}.}
+    \end{subfigure}
+    \caption
+        {Matrizes de correlação.}
+\end{figure}
+
+Depois desta análise mais manual aos dados, procurou-se visualizar os dados de uma forma gráfica,
+para procurar padrões e eventuais irregularidades de forma visual. Em primeiro lugar, construíram-se
+\emph{pie charts} a mostrar as distribuições de valores de várias variáveis discretas. Concluiu-se
+que, de um modo geral, não costuma haver valores dominantes em atributos geográficos
+(\texttt{SUBURB}, \texttt{NEAREST\_STN}, \emph{etc.}), mas já é costume isso ocorrer com
+propriedades intrínsecas à casa (\texttt{GARAGE}, \texttt{BEDROOMS}, \emph{etc.}):
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/garage_values.png}
+        \caption{\emph{Pie chart} de número de lugares de garagem por casa.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/dis_suburb.png}
+        \caption{\emph{Pie chart} de número de casas em cada subúrbio.}
+    \end{subfigure}
+    \caption
+        {Alguns dos \emph{pie charts} criados. Mais destes gráficos estão presentes nos anexos.}
+\end{figure}
+
+Para valores inteiros, \emph{bar charts} também foram empregues, e permitiram observar facilmente
+como os valores se distribuem no espaço de valores possíveis:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/Escolhido/dis_bedrooms_per_house.png}
+    \caption{\emph{Bar chart} de número de quartos por cassa.}
+\end{figure}
+
+Depois, também se criaram alguns \emph{scatter plots}, para apresentar valores em função da
+localização de cada casa. Para enriquecer estas visualizações, foi utilizada a extensão
+\emph{Geospatial Analytics Extension for KNIME}.
+\footnote{
+    \url{https://hub.knime.com/center\%20for\%20geographic\%20analysis\%20at\%20harvard\%20university/extensions/sdl.harvard.features.geospatial/latest}
+}
+Esta permitiu apresentar os pontos sobre um mapa de Perth, sendo mais fácil observar padrões
+envolvendo fatores como distância ao centro, distância à costa, \emph{etc.}. Por vezes, foi
+necessário amostrar aleatoriamente uma percentagem dos registos, visto que apresentar um número
+muito elevado de registos pode causar problemas de desempenho na renderização do mapa.
+
+Foram criados vários destes gráficos, e também foi feita alguma \emph{feature engineering} para
+perceber melhor a relação entre vários atributos de uma forma espacial. A título de exemplo, como
+se observa na imagem abaixo, o preço das casas varia muito mesmo dentro de uma área pequena, mas o
+preço por metro quadrado varia menos, e facilmente se observa que este diminui à medida que uma casa
+se afasta do centro da cidade:
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/price_view.png}
+        \caption{Preço das casas distribuídas geograficamente.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{images/Escolhido/price_meter_lamd_view2.png}
+        \caption{Preço por $m2$ das casas distribuídas geograficamente.}
+    \end{subfigure}
+    \caption
+        {Alguns dos \emph{scatter plots} criados. Mais destes gráficos estão presentes nos anexos.}
+\end{figure}
+
+Por último, também foram criados \emph{box plots} para apresentar a distribuição de valores de
+atributos pelo espaço de valores, bem como a mediana, os quartis, e os outliars:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/Escolhido/cbc_distance.png}
+    \caption{\emph{Bar plot} da distância ao CBD.}
+\end{figure}
 
 \subsubsection{Conclusão sobre o \emph{Dataset}}
 
-{\color{red} TODO}
+A análise do \emph{dataset} permitiu identificar \emph{missing values}, inconsistências (registos de
+casas repetidas), e \emph{outliars}, que foram depois tratados antes dos dados serem utilizados para
+o treino de modelos. Não foram encontrados erros e inconsistências tão grandes como no
+\emph{dataset} atribuído, pelo que é esperado que o processo tratamento de dados não seja tão
+extenso. Com esta análise, foi também possível conhecer a distribuição dos valores dos atributos,
+descobrir situações em que os atributos estão e não estão bem distribuídos pelo espaço de valores
+possíveis, e analisar a correlação entre os diversos atributos.
+
+Por curiosidade, durante a análise manual feita aos registos repetidos no \emph{datasets}, foram
+procuradas no Google Street View algumas casas no \emph{dataset} e, apesar das moradas serem reais e
+a latitude e longitude das casas coincidir com que o era esperado, a área de cada casa (piso e
+terreno) não coincide com as imagens do \emph{Street View}, levando-nos a acreditar, juntamente
+com o elevado desempenho dos modelos que iriam ser treinados depois, que os dados não foram
+recolhidos com \emph{web scraping}, mas sim gerados automaticamente.
 
 \subsection{Preparação dos Dados}
 
-{\color{red} TODO}
+O processo de preparação de dados é crucial para se obterem bons resultados em sistemas de
+aprendizagem máquina, visto que é necessário apresentar os dados aos modelos de forma adequada, para
+que estes possam aprender corretamente. Logo, tal como foi feito com o \emph{dataset} atribuído, um
+processo de preparação de dados também foi necessário para este \emph{dataset}.
 
 \subsubsection{Limpeza dos Dados}
 
-{\color{red} TODO}
+A preparação de dados começa com a sua limpeza, ou seja, a correção de erros e inconsistências, e o
+preenchimento de valores de atributos em falta. Todas as ações realizadas nesta limpeza devem-se ao
+que foi encontrado durante a análise dos dados.
 
-\subsubsection{Construção dos Dados}
+A limpeza dos dados começa com a atribuição do tipo correto aos atributos. Por exemplo, atributos
+numéricos previamente interpretados como \emph{strings} (devido à presença de valores como
+\texttt{NULL}) são convertidos para atributos inteiros, onde valores que não obedecem à expressão
+regular \texttt{[0-9]+} são transformados em \emph{missing values} com uma. Este processo é
+executado para as colunas \texttt{GARAGE} e \texttt{BUILD\_YEAR}.
 
-{\color{red} TODO}
+De um modo semelhante, a coluna \texttt{DATE\_SOLD}, interpretada como uma \emph{string} devido à
+ausência de informação sobre dias na data, é decomposta nas colunas \texttt{DATE\_SOLD\_YEAR} e
+\texttt{DATE\_SOLD\_MONTH}, cujos valores são depois convertidos para inteiros. Não se mantém a
+coluna de data original, visto que toda a sua informação já está presente nas novas colunas criadas.
 
-\subsubsection{Integração dos Dados}
+Outra inconsistência encontrada nos dados foram registos da mesma à casa (mesmo valor de
+\texttt{ADDRESS}) à venda com diferentes características. Visto que as diferenças encontradas entre
+registos são muito díspares (por exemplo, não poderiam ser atribuídas à construção de um anexo a uma
+casa), estes registos foram considerados inválidos e foram removidos todos os registos com uma
+morada que surge no \emph{dataset} mais do que uma vez. O número de registos eliminados foi baixo,
+pelo que não se perderam muitos dados.
 
-{\color{red} TODO}
+Também no processo de limpeza de dados, foi necessário corrigir \emph{missing values} nos atributos
+\texttt{GARAGE} e \texttt{BUILD\_YEAR}. Visto que, durante a análise de dados, não foram encontradas
+casas com zero lugares de garagem, supos-se que um \emph{missing value} deve ser a forma utilizada
+para representar este valor: a casa não está registada como tendo garagem, pelo que não faz sentido
+falar em número de lugares, daí a existência de um \emph{missing value}. Para resolver \emph{missing
+values} do atributo \texttt{BUILD\_YEAR}, assumiu-se que casas geograficamente próximas umas das
+outras foram construídas também próximas umas das outras também na dimensão temporal. Por este
+motivo, foi calculado o ano médio de construção para cada código postal (\texttt{POSTCODE}), e cada
+\texttt{BUILD\_YEAR} em falta foi substituído pelo valor médio do código postal da casa a que estava
+associado.
+
+\subsubsection{Transformação dos Dados}
+
+O autor do \emph{dataset} escolhido já fez \emph{feature engineering}, do que resultaram dados úteis
+que foram incluídos no \emph{dataset}, como a distância de cada casa ao CBD (\texttt{CBD\_DIST}), a
+estação de comboio mais próxima de cada casa e a distância a essa estação (\texttt{NEAREST\_STN} e 
+\texttt{NEAREST\_STN\_DIST}, respetivamente), a escola mais próxima de cada casa
+(\texttt{NEAREST\_SCH}), bem como a distância a essa escola (\texttt{NEAREST\_SCH\_DIST}) e o
+\emph{ranking} nacional dessa escola \texttt{NEAREST\_SCH\_RANK}. Perante esta diversidade de
+atributos derivados, optou-se por não se criar outras colunas, até porque não se tinha conhecimento
+suficiente do domínio do problema para elaborar outros atributos possíveis. Logo, os únicos
+atributos construídos são \texttt{DATE\_SOLD\_YEAR} e \texttt{DATE\_SOLD\_MONTH}, previamente
+apresentados.
+
+Também foi necessário transformar os dados a dar as modelos. Algo universal a todos os modelos
+utilizados é o tratamento de \emph{outliars}. Para valores mais dispersos, o nó ``Numeric Outliers''
+foi capaz de remover apenas os valores muito díspares. No entanto, isto não foi possível com valores
+mais concentrados, como número de garagens: qualquer casa com mais de dois lugares de garagem era
+descartada. Logo, para estes atributos (\texttt{GARAGE}, \texttt{LAND\_AREA} e
+\texttt{NEAREST\_*\_DIST}), a filtragem foi feita com um \emph{cutoff} manualmente definido.
+
+Durante a fase de treino de modelos, experimentou-se apresentar diferentes conjuntos de atributos
+aos mesmos modelos e avaliar o seu desempenho. Um dos testes que se fez foi reduzir o número de
+subúrbios, descartando a coluna \texttt{SUBURB} e formando um menor número de \emph{clusters} usando
+k-means com base na latitude e longitude.
+
+Outra transformação feita aos dados foi a sua normalização, que levou a melhorias de desempenho em
+alguns modelos baseados em redes neuronais, pois permitiu que atributos com maiores gamas de
+valores não sobressaíssem automaticamente a outros atributos.
+
+Por último, também em redes neuronais, experimentou-se com \emph{label enconding} e
+\emph{one-hot encoding} para atributos categóricos.
 
 \subsubsection{Seleção de Dados}
 
-{\color{red} TODO}
+No processo de seleção de dados, selecionaram-se os atributos relevantes para o treino de modelos
+e excluíram-se os menos relevantes. Em todos os modelos, a coluna \texttt{ADDRESS} foi removida
+pelo seu valor ser único para cada registo, e a coluna \texttt{POSTCODE} foi removida para evitar
+\emph{overfitting}: esta é bastante granular, e não se deseja que os modelos treinados tentem
+estimar o preço de uma casa com base na região muito pequena delimitada pelo seu código postal,
+preferindo-se que informação de subúrbios (ou \emph{clusters} ainda maiores) seja utilizada.
+
+Durante a fase de treino de modelos, experimentou-se apresentar diferentes conjuntos de atributos
+aos mesmos modelos e avaliar o seu desempenho. Logicamente, para prevenir \emph{overfitting}, vários
+atributos tinham de ser removidos sempre que outros eram utilizados, visto que os conjuntos de
+atributos continham a mesma informação / estavam fortemente relacionados. Por exemplo, as colunas
+\texttt{LONGITUDE} e \texttt{LATITUDE} foram removidas sempre que se utilizada informação de
+subúrbios.
+
+\subsubsection{Partição dos Dados}
+
+Para treinar qualquer modelo, é necessário separar os dados de entrada em dados para treino e dados
+para teste. Para este dataset, foram utilizados tantos \emph{hold-out validation} como
+\emph{cross-validation}. Para ambas, tal como no \emph{dataset} anterior, uma \emph{seed} de
+aleatoriedade é providenciada, para garantir a reprodutibilidade dos resultados. O \emph{hold-out
+validation} é utilizado apenas para iteração rápida durante experiências (ex.: ajuste a
+hiperparâmetros), ou quando o treino de cada modelo é muito demorado. A \emph{cross-validation},
+devido à sua maior resistência a \emph{overfitting}, é utilizada quando o treino do modelo em que é
+usada não é excessivamente longo, e são usados 5 \emph{folds}, assegurando um balanço entre tempo de
+treino e qualidade dos resultados obtidos.
 
 \subsection{Modelação}
 
-{\color{red} TODO}
-
 \subsubsection{Seleção de Técnicas de Modelação}
 
-{\color{red} TODO}
+\textbf{Modelos de Regressão}
 
-\subsubsection{Avaliação de Modelos}
+\begin{itemize}
+    \item Linear Regression: Modelo estatístico clássico para regressão, assume uma relação linear
+        entre os atributos independentes e a variável-alvo. É simples, interpretável e serve
+        frequentemente como linha de base para comparação com modelos mais complexos.
+    \item Polynomial Regression: Modelo estatístico clássico para regressão, construindo sobre a
+        regressão linear, mas permitindo também o ajuste dos coeficientes dos quadrados, cubos,
+        \ldots das variáveis independentes, até um grau pré-definido.
+    \item Simple Regression Tree: Versão adaptada de uma árvore de decisão para problemas de
+        regressão.
+    \item Random Forest (Regression): Uso de \emph{random forests} para problemas de regressão, onde
+        a previsão é dada como a média das previsões das várias árvores.
+    \item Gradient Boosted Trees (Regression): Técnica de \emph{ensemble} baseada em
+    \emph{boosting}, que combina múltiplas árvores de decisão construídas sequencialmente. Cada
+    árvore corrige os erros da anterior, permitindo capturar relações complexas entre variáveis
+    	contínuas com elevada precisão.
+    \item RProp MLP: Rede neuronal multi-camada com algoritmo de aprendizagem de \emph{resilient
+        backpropagation}. É uma solução limitada e pouco-configurável, mas tende a apresentar tempos
+        de treino inferiores a outros nós semelhantes (ex.: Keras).
+    \item PNN: Rede neuronal \emph{feedforward} probabilística com o algoritmo de treino
+        \emph{Dynamic Decay Adjustment}.
+    \item Keras: ferramenta para criação de redes neuronais com um grau de personalização muito
+        elevado, apesar de apresentar elevados tempos de treino.
+\end{itemize}
 
-{\color{red} TODO}
+\textbf{Modelos de Classificação}
+
+Visto que o foco principal deste \emph{dataset} era a regressão, apenas alguns modelos foram
+utilizados para procurar classificar o subúrbio de uma casa com base na sua latitude e longitude.
+
+\begin{itemize}
+    \item Decision Tree: Modelo simples e interpretável, útil para compreender a hierarquia de
+    decisões baseada nas variáveis. Permite visualizar regras explícitas e identificar os atributos
+    mais relevantes.
+    \item Random Forest: Algoritmo que combina várias árvores de decisão criadas a partir de
+    amostras aleatórias dos dados. É mais resistente ao \emph{overfitting} do que a Decision Tree.
+    \item RProp MLP: Rede neuronal multi-camada com algoritmo de aprendizagem de \emph{resilient
+        backpropagation}. É uma solução limitada e pouco-configurável, mas tende a apresentar tempos
+        de treino inferiores a outros nós semelhantes (ex.: Keras).
+    \item Keras: ferramenta para criação de redes neuronais com um grau de personalização muito
+        elevado, apesar de apresentar elevados tempos de treino.
+\end{itemize}
 
 \subsubsection{\emph{Tuning} de Hiperparâmetros}
 
-{\color{red} TODO}
+Os hiperparâmetros de cada modelo foram ajustados com base em conhecimento empírico e iteração
+experimental. Neste \emph{dataset}, o nosso principal foco foi ajustar os hiperparâmetros das redes
+neuronais. Segue-se a lista de ajustes que foram feitos aos modelos mais relevantes.
+
+\textbf{Modelos de Regressão}
+
+\begin{itemize}
+    \item Linear Regression e Simple Regression Tree: apenas desejávamos utilizar estes modelos como
+        \emph{baselines}, pelo que não nos dedicámos a ajustar os seus hiperparâmetros.
+    \item Polynomial Regression: O grau do polinómio foi aumentado até 4, e a partir deste grau a
+        melhoria das métricas de avaliação era muito baixa, pelo que não foi aumentado mais.
+    \item Random Forest (Regression): O número de árvores foi reduzido de 100 para 40 sem grande
+        redução à qualidade do modelo.
+    \item Gradient Boosted Trees (Regression): não foi possível baixar o número de árvores para
+        menos de 100 sem grande perdas de qualidade do modelo. Duplicar este número para 200 também
+        não ajudou a muito diminuir o erro, mesmo com ajustes à \emph{learning rate}.
+    \item RProp MLP: Redes neuronais pouco profundas (apenas uma \emph{hidden layer}) mas largas
+        (50 neurónios) apresentaram melhores resultados do que redes mais profundas mas mais
+        estreitas.
+    \item PNN: Os melhores resultados foram obtidos com os parâmetros por definidos por omissão.
+    \item Keras: A função de perda foi alterada para uma adequada para modeloo de regressão,
+        \emph{mean square error}.
+\end{itemize}
+
+\textbf{Modelos de Classificação}
+
+\begin{itemize}
+    \item Decision Tree e Random Forest: os resultados obtidos com os hiperparâmetros definidos por
+        omissão foram excelentes (ver abaixo), pelo que não se viu necessidade de os ajustar.
+    \item RProp MLP: a \emph{label-encoding} da coluna \emph{target} é o fator limitante deste
+        modelo, e isto não pode ser mudado, visto que esta rede neuronal apenas suporta um único
+        alvo.
+    \item Keras: apesar de se terem experimentado diferentes funções de perda, umas mais adequadas
+        para classificação (como \emph{binary cross entropy}) e outras para regressão (como
+        \emph{mean squared error}, devido ao elevado número de subúrbios), diferentes profundidades
+        e larguras da rede, e diferentes otimizadores, não nos foi possível obter bons resultados.
+\end{itemize}
 
 \subsection{Avaliação}
 
-{\color{red} TODO}
+Para avaliar os modelos de classificação, recorreu-se apenas à \emph{accuracy}. Temos noção de que
+esta medida não é suficiente para avaliar os modelos, mas o KNIME não é capaz de calcular as outras
+métricas para um elevado número de variáveis, e fazê-lo à mão exige muito trabalho. Nos modelos de
+regressão, recorreu-se ao $R^2$, ao MAE, ao MSE, e ao RMSE. Seguem-se os resultados obtidos pelos
+diferentes modelos:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/Escolhido/r1.png}
+    \caption{Resultados obtidos nos modelos de regressão.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/Escolhido/r2.png}
+    \caption{Resultados obtidos nos modelos de classificação.}
+\end{figure}
 
 \subsection{Análise de Resultados}
 
-{\color{red} TODO}
+\paragraph{Regressão} No problema de regressão para prever o preço de casas, foi possível obter bons
+resultados tanto com algoritmos baseados em árvores (Random Forest apresenta um $R^2 = 0.807$),
+como com redes neuronais (RProp MLP apresenta um $R^2 = 0.792$).
+
+\paragraph{Classificação}
+
+No problema de classificação a resolver, os algoritmos baseados em árvores (\emph{decision tree} e
+\emph{Random Forest}) apresentaram resultados excelentes, visto que estes foram capazes de fazer
+partição binária do espaço. Olhando, por exemplo, para a árvore de decisão construída, observa-se
+que são definidas retas horizontais e verticais a dividir os subúrbios hierarquicamente. Já as redes
+neuronais tiveram desempenhos péssimos, devido à complexidade do \emph{target} \texttt{SUBURB}.
+No RProp MLP, não foi possível fazer \emph{one-hot encoding} da \emph{target}, o que não ideal
+tendo em conta o número de subúrbios. Com Keras, sentimos que não temos conhecimento suficiente para
+desenvolver uma rede neuronal adequada para a resolução do problema, mas acreditamos que técnicas de
+redes convolucionais, preparadas para lidar com dados contínuos em duas dimensões, possam ter melhor
+desempenho.
 
 \section{Conclusão}
 
