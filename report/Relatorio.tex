@@ -1036,6 +1036,27 @@ do \textbf{Estudo do Negócio}, do \textbf{Estudo dos Dados} e da \textbf{Prepar
 como da \textbf{Modelação}, \textbf{Avaliação} de modelos de machine de modelos de machine
 learning.
 
+Foi particularmente desafiante lidar com a qualidade dos dados do \emph{dataset} atribuído, que,
+apesar de aparentemente realista, apresentou diversas inconsistências estruturais e semânticas,
+exigindo um esforço considerável na fase de preparação. Ainda assim, foi possível construir
+pipelines robustas e testar uma grande diversidade de modelos, dos mais simples aos mais complexos,
+incluindo abordagens baseadas em ensemble, redes neuronais e \emph{fuzzy logic}. Embora o desempenho
+global dos modelos de regressão tenha sido insatisfatório, o que era expectável, dada a natureza
+categórica da variável-alvo, os modelos de classificação conseguiram identificar padrões relevantes
+com eficácia moderada, com destaque para o KNN e Random Forest. No caso do \emph{clustering}, apesar
+das limitações inerentes a métodos não supervisionados, os resultados obtidos reforçaram hipóteses
+levantadas durante a análise exploratória, nomeadamente a possível proximidade entre as classes
+\emph{Abnormal} e \emph{Inconclusive}.
+
+Relativamente ao \emph{dataset} escolhido, a maior dificuldade foi encontrá-lo, dado que tinha de
+cumprir vários critérios simultaneamente: conter um número significativo de registos, possuir um
+número elevado de colunas com diferentes tipos de dados, e ser suficientemente rico para suportar
+todas as fases da metodologia CRISP-DM.
+
+
+
+
+
 \begingroup
 \section{Bibliografia}
 \renewcommand{\section}[2]{}
