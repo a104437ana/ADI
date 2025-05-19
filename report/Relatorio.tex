@@ -600,10 +600,6 @@ metodologias distintas sobre o mesmo conjunto de dados. Consideraram-se técnica
     \item Decision Tree: Modelo simples e interpretável, útil para compreender a hierarquia de
     decisões baseada nas variáveis. Permite visualizar regras explícitas e identificar os atributos
     mais relevantes.
-    \item Multilayer Perceptron (MLP): Rede neuronal com múltiplas camadas que captura relações não
-    lineares nos dados, especialmente útil em datasets complexos.
-    \item Probabilistic Neural Network (PNN): Baseado em estimativas de densidade de probabilidade,
-    é robusto a ruído e útil em problemas com múltiplas classes.
     \item K-Nearest Neighbors (KNN): Algoritmo baseado em instâncias que classifica um ponto com
     base na proximidade aos vizinhos mais próximos. Não requer treino explícito, sendo simples e
     eficaz.
@@ -621,6 +617,10 @@ metodologias distintas sobre o mesmo conjunto de dados. Consideraram-se técnica
     \item Naive Bayes: Algoritmo probabilístico simples baseado no Teorema de Bayes, assume
     independência entre atributos. É eficaz em problemas de classificação com grande
     dimensionalidade e tem baixo custo computacional, sendo adequado como linha de base.
+    \item Multilayer Perceptron (MLP): Rede neuronal com múltiplas camadas que captura relações não
+    lineares nos dados, especialmente útil em datasets complexos.
+    \item Probabilistic Neural Network (PNN): Baseado em estimativas de densidade de probabilidade,
+    é robusto a ruído e útil em problemas com múltiplas classes.
 
 \end{itemize}
 
@@ -719,9 +719,9 @@ Random Forest tendem a ser mais robustos, mas modelos simples como KNN também s
 \paragraph{Regressão}
 
 Nenhum dos modelos de regressão atingiu valores expressivos de $R^2$, ficando todos próximos de 0
-(máximo observado: 0,003). Isto indica que a variável numérica atribuída ao \textit{test\_result}
+(máximo observado: $0,003$). Isto indica que a variável numérica atribuída ao \textit{test\_result}
 não apresenta uma relação linear significativa com os previsores. Ainda assim, o modelo com menor
-erro absoluto foi o Keras (MAE de 0,332 e RMSE de 0,387).
+erro absoluto foi o Keras (MAE de $0,332$ e RMSE de $0,387$).
 
 \begin{figure}[H]
     \centering
@@ -755,11 +755,6 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     divisão inicial (root split). Utilizou-se ainda \emph{average split point} para atributos
     contínuos e paralelização com 20 \emph{threads}.
 
-    \item PNN (Probabilistic Neural Network): aplicou-se imputação média para valores em falta. Os
-    parâmetros $\theta^-$ e $\theta^+$ foram ajustados para 0{,}1 e 0{,}4 respetivamente,
-    controlando a propagação da probabilidade. Ativou-se a opção \textit{shrink after commit} para
-    reduzir o tamanho da rede após treino.
-
     \item KNN: consideraram-se 50 vizinhos mais próximos, com atribuição de peso inversamente
     proporcional à distância, o que melhora a robustez perante ruído e distribuições não uniformes.
 
@@ -768,7 +763,7 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     ratio). Excluíram-se colunas sem informação e utilizou-se divisão média para atributos nominais.
     Para a Random Forest (no modelo híbrido com Fuzzy), usaram-se 100 modelos base.
 
-    \item Logistic Regression: utilizou-se regularização L1 (Laplace) com variância de 0{,}5,
+    \item Logistic Regression: utilizou-se regularização L1 (Laplace) com variância de $0,5$,
     solver \emph{Stochastic Average Gradient} com estratégia de \emph{Line Search}, até um máximo de
     5000 épocas. A categoria de referência foi ``Normal'' e foram calculadas estatísticas dos
     coeficientes.
@@ -783,16 +778,19 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
     previsão de valores em falta.
 
     \item H2O Gradient Boosting Machine: foram usados 100 modelos com profundidade de 10 níveis,
-    taxa de aprendizagem de 0{,}1 e mínimo de 10 observações ponderadas por nó. A melhoria relativa
-    mínima por divisão foi 0{,}0001. A taxa de amostragem por árvore e por nível foi 1, sem
+    taxa de aprendizagem de $0,1$ e mínimo de 10 observações ponderadas por nó. A melhoria relativa
+    mínima por divisão foi $0,0001$. A taxa de amostragem por árvore e por nível foi 1, sem
     alteração relativa por nível.
-    \item Naive Bayes: foi usada uma probabilidade mínima de 0{,}0001 e desvio padrão mínimo de
-    0{,}0001. A opção \emph{Ignore missing values} foi desativada.
+    \item Naive Bayes: foi usada uma probabilidade mínima de $0,0001$ e desvio padrão mínimo de
+    $0,0001$. A opção \emph{Ignore missing values} foi desativada.
 
-    \item Keras (Classificação): a rede foi treinada com 3 camadas escondidas e uma função de
-    ativação linear. Usou-se o otimizador Adam com 10 épocas, taxa de aprendizagem 0{,}001,
-    beta1=0{,}9, beta2=0{,}999 e epsilon=1e-8. O tamanho do \emph{batch} foi 100, com mistura dos
-    dados antes de cada época.
+    \item PNN (Probabilistic Neural Network): aplicou-se imputação média para valores em falta. Os
+    parâmetros $\theta^-$ e $\theta^+$ foram ajustados para $0,1$ e $0,4$ respetivamente,
+    controlando a propagação da probabilidade. Ativou-se a opção \textit{shrink after commit} para
+    reduzir o tamanho da rede após treino.
+
+    \item Multilayer Perceptron (MLP): foi utilizado um máximo de 100 iterações, com 5
+    \emph{hidden layers} e um número de neurónios por camada ajustado para 10.
 
     \item Modelos de Regressão: a variável \texttt{test\_result} foi convertida em valores numéricos
     (0, 1, 2) com recurso ao Rule Engine.
@@ -804,20 +802,21 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
         falta por Surrogates, profundidade máxima de 10 níveis, com mínimo de 20 000 registos por
         divisão e 200 por nó.
         \item PMML Gradient Boosted Trees: 100 modelos, profundidade máxima de 5 níveis, taxa de
-        aprendizagem 0{,}05, divisões por ponto médio, gestão de missing values com método XGBoost.
+        aprendizagem $0,05$, divisões por ponto médio, gestão de missing values com método XGBoost.
         \item Tree Ensemble: profundidade de 10 níveis, mínimo de 10 000 registos para divisão, e
         100 para nós filho.
         \item Gradient Boosted Trees (Regression): foram utilizados 250 modelos com profundidade
-        máxima de 2 níveis e taxa de aprendizagem fixada em 0{,}1.
+        máxima de 2 níveis e taxa de aprendizagem fixada em $0,1$.
         \item PMML Simple Regression Tree: profundidade até 10 níveis, divisão binária,
         \emph{missing values} tratados com XGBoost, com mínimo de 15 000 registos por divisão e 100
         por nó.
         \item Random Forest (Regressão): foram utilizados 500 modelos base, com ativação da semente
         aleatória estática. Não foi imposta limitação explícita à profundidade das árvores
         nem ao tamanho mínimo dos nós, permitindo maior flexibilidade na divisão dos dados.
-        \item Keras (Regressão): arquitetura idêntica à usada para classificação (1 camada de
-        entrada, 3 escondidas e 1 de saída), com função de ativação linear e mesmos hiperparâmetros
-        do otimizador Adam.
+        \item Keras (Regressão): a rede foi treinada com 3 \emph{hidden layes} e uma função de
+        ativação linear. Usou-se o otimizador Adam com 10 épocas, taxa de aprendizagem 0{,}001,
+        $beta1=0,9$, $beta2=0,999$ e $epsilon=1e-8$. O tamanho do \emph{batch} foi 100, com mistura
+        dos dados antes de cada época.
     \end{itemize}
 
     \item Modelos de Clustering:
@@ -893,7 +892,7 @@ refletindo a adequação (ou falta dela) das técnicas aplicadas ao problema em 
 \paragraph{Modelos de Regressão: desempenho fraco e falta de adequação}
 
 Os modelos de regressão apresentaram desempenhos fracos, com valores de $R^2$ consistentemente
-próximos de zero (entre -0{,}006 e 0{,}002), o que indica que nenhum dos modelos foi capaz de
+próximos de zero (entre $-0,006$ e $0,002$), o que indica que nenhum dos modelos foi capaz de
 explicar a variabilidade da variável \texttt{test\_result}. As métricas de erro (MAE, MSE e RMSE)
 mantiveram-se quase constantes entre os modelos, sugerindo que todos eles convergiram para soluções
 muito semelhantes e pouco informativas.
@@ -926,7 +925,7 @@ padrões úteis e distinguir classes com alguma eficácia.
 \end{figure}
 
 O modelo com melhor performance foi o \textbf{K-Nearest Neighbors (KNN)} com validação cruzada, com
-uma \emph{accuracy} de 45{,}42\%. Outros modelos com bons resultados incluem as Random Forests e os
+uma \emph{accuracy} de 45,42\%. Outros modelos com bons resultados incluem as Random Forests e os
 Tree Ensembles. Estes resultados podem ser explicados pelas seguintes razões:
 
 \begin{itemize}
@@ -1202,24 +1201,34 @@ pouco adequada.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{0.3\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]
         {images/Atribuido/AnaliseDados/Test Results for each Medical Condition.png}
         \caption{Resultados dos Testes para Cada Condição Médica}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.3\textwidth}
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]
         {images/Atribuido/AnaliseDados/Test Results for each Medication.png}
         \caption{Resultados dos Testes para Cada Medicação}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.3\textwidth}
+    \caption{Análise dos Resultados dos Testes por Condição Médica, Medicação}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]
         {images/Atribuido/AnaliseDados/Test Results per Hospitalization Time.png}
         \caption{Resultados dos Testes por Tempo de Internamento}
     \end{subfigure}
-\caption{Análise dos Resultados dos Testes por Condição Médica, Medicação e Tempo de Internamento}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Atribuido/AnaliseDados/LinearCorrelation.png}
+        \caption{Correlação Linear entre os dados}
+    \end{subfigure}
+    \caption{Análise dos Resultados dos Testes por Tempo de Internamento e Correlação Linear}
 \end{figure}
 
 \subsection{\emph{Dataset} Escolhido}
