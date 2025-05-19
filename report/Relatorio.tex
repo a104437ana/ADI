@@ -76,11 +76,33 @@
 \pagebreak
 
 \begin{abstract}
+    O trabalho desenvolvido na unidade curricular de Aprendizagem e Decisão Inteligentes aplicou
+    diferentes técnicas de machine learning e utilizou diferentes paradigmas de aprendizagem
+    para resolver problemas reais. Foram exploradas
+    duas tarefas com datasets distintos, que foram analisados e modelados através da plataforma
+    KNIME.
+    O processo envolveu a preparação dos dados, a construção de modelos
+    preditivos de
+    classificação e
+    regressão, e a avaliação dos resultados com métricas adequadas. O relatório documenta
+    todas as fases
+    do trabalho, evidenciando o potencial e os desafios da aplicação de métodos de machine
+    learning em
+    diversos domínios.
 \end{abstract}
 
 \section{Introdução}
 
-{\color{red} TODO}
+O trabalho prático é constituído por duas tarefas: a primeira corresponde à
+escolha e análise de um dataset por parte do grupo; a segunda incide sobre um dataset atribuído.
+Ambas as tarefas foram desenvolvidas utilizando a plataforma KNIME. O dataset escolhido é
+sobre os preços das casas em Perth e o dataset atribuído é sobre registos hospitalares de pacientes.
+
+Neste relatório, são descritas as metodologias seguidas,
+as decisões tomadas ao longo do processo, os resultados obtidos e
+respetiva análise crítica. Pretende-se assim demonstrar a capacidade de aplicar conhecimentos
+teóricos em cenários reais e avaliar o desempenho de soluções baseadas em machine learning,
+contribuindo para o desenvolvimento de competências práticas nesta área.
 
 \section{Metodologia}
 
@@ -122,7 +144,7 @@ no apoio à decisão médica, na gestão de recursos e na prioritização de cui
 
 O estudo de negócio tem como ponto de partida a necessidade de apoio à decisão no contexto clínico,
 mais concretamente no processo de avaliação e interpretação de resultados médicos. O objetivo
-principal consiste no desenvolvimento de um sistema que permita classificar automaticamente
+principal consiste no desenvolvimento de um sistema que permita classificar
 resultados clínicos, contribuindo para uma resposta mais eficiente e fundamentada por parte das
 equipas de saúde.
 
@@ -136,9 +158,9 @@ importância de soluções tecnológicas que possam apoiar decisões clínicas d
 Nesse sentido, torna-se relevante recorrer a abordagens de ciência de dados para construir modelos
 robustos que possam ser integrados em ambientes hospitalares.
 
-Foram assim definidos os seguintes objetivos: explorar diferentes métodos de classificação
-automática, identificar as abordagens mais adequadas ao problema, e avaliar a sua aplicabilidade
-prática num cenário clínico.
+Foram assim definidos os seguintes objetivos: explorar diferentes métodos de classificação,
+identificar as abordagens mais adequadas ao problema, e avaliar a sua aplicabilidade prática num
+cenário clínico.
 
 \subsection{Análise dos Dados}
 
@@ -395,7 +417,7 @@ corrigir estes aspetos antes da modelação.
 \subsection{Preparação dos Dados}
 
 A qualidade dos dados é um dos fatores mais determinantes no sucesso de qualquer sistema de
-aprendizagem automática. Assim, uma preparação rigorosa foi levada a cabo antes da aplicação dos
+aprendizagem. Assim, uma preparação rigorosa foi levada a cabo antes da aplicação dos
 modelos, com o objetivo de mitigar erros, reduzir ruído, preencher lacunas de informação e
 facilitar a extração de conhecimento útil. O processo foi dividido em três componentes principais:
 pré-processamento comum, preparação específica para modelação e definição da estratégia de partição
@@ -817,7 +839,7 @@ experimental e validação cruzada. Segue-se um resumo detalhado dos principais 
 \subsection{Avaliação}
 
 A avaliação dos modelos desenvolvidos foi feita com base em métricas apropriadas para cada tipo de
-tarefa de aprendizagem automática:
+tarefa de aprendizagem:
 
 \begin{itemize}
     \item \textbf{Classificação}: recorreu-se à \emph{accuracy}, \emph{precision} e \emph{recall},
@@ -1007,7 +1029,37 @@ pouco adequada.
 
 \section{Conclusão}
 
-{\color{red} TODO}
+Considera-se que o trabalho realizado no âmbito da unidade curricular de Aprendizagem e Decisão
+Inteligentes foi concluído com sucesso. Apesar da sua elevada complexidade e extensão, o grupo
+conseguiu aplicar de forma eficaz os conhecimentos adquiridos ao longo do semestre, tanto ao nível
+do \textbf{Estudo do Negócio}, do \textbf{Estudo dos Dados} e da \textbf{Preparação dos Dados},
+como da \textbf{Modelação}, \textbf{Avaliação} de modelos de machine de modelos de machine
+learning.
+
+Foi particularmente desafiante lidar com a qualidade dos dados do \emph{dataset} atribuído, que,
+apesar de aparentemente realista, apresentou diversas inconsistências estruturais e semânticas,
+exigindo um esforço considerável na fase de preparação. Ainda assim, foi possível construir
+pipelines robustas e testar uma grande diversidade de modelos, dos mais simples aos mais complexos,
+incluindo abordagens baseadas em ensemble, redes neuronais e \emph{fuzzy logic}. Embora o desempenho
+global dos modelos de regressão tenha sido insatisfatório, o que era expectável, dada a natureza
+categórica da variável-alvo, os modelos de classificação conseguiram identificar padrões relevantes
+com eficácia moderada, com destaque para o KNN e Random Forest. No caso do \emph{clustering}, apesar
+das limitações inerentes a métodos não supervisionados, os resultados obtidos reforçaram hipóteses
+levantadas durante a análise exploratória, nomeadamente a possível proximidade entre as classes
+\emph{Abnormal} e \emph{Inconclusive}.
+
+Relativamente ao \emph{dataset} escolhido, a maior dificuldade foi encontrá-lo, dado que tinha de
+cumprir vários critérios simultaneamente: conter um número significativo de registos, possuir um
+número elevado de colunas com diferentes tipos de dados, e ser suficientemente rico para suportar
+todas as fases da metodologia CRISP-DM.
+
+A principal dificuldade sentida foi a instabilidade do KNIME, que por vezes deixava de responder e
+levava à perda de fluxos de trabalho, dificultando o progresso e exigindo salvaguardas frequentes.
+
+Considera-se que todos os objetivos propostos no enunciado foram cumpridos, tanto no \emph{dataset}
+atribuído como no \emph{dataset} escolhido. O uso da metodologia CRISP-DM revelou-se essencial para
+organizar o trabalho, permitindo uma abordagem sistemática, iterativa e flexível, adaptada à
+diversidade de problemas abordados.
 
 \begingroup
 \section{Bibliografia}
@@ -1212,6 +1264,418 @@ pouco adequada.
         \caption{Correlação Linear entre os dados}
     \end{subfigure}
     \caption{Análise dos Resultados dos Testes por Tempo de Internamento e Correlação Linear}
+\end{figure}
+
+\subsection{\emph{Dataset} Escolhido}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/Map_view.png}
+        \caption{Vista geral das casas em Perth}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/year_view.png}
+        \caption{Vista geral das casas em Perth por ano de construção}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/year_view2.png}
+        \caption{Vista ampliada das casas em Perth por ano de construção}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por ano de construção}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/Suburb_view.png}
+        \caption{Vista geral das casas em Perth por subúrbio}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por subúrbio}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/station_distance_view.png}
+        \caption{Vista geral das casas em Perth por distância à estação mais próxima}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/station_distance_view2.png}
+        \caption{Vista ampliada das casas em Perth por distância à estação mais próxima}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por distância à estação mais próxima}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_rank_view.png}
+        \caption{Vista geral das casas em Perth por ranking da escola mais próxima}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por ranking da escola mais próxima}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_distance_view.png}
+        \caption{Vista geral das casas em Perth por distância à escola mais próxima}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_distance_view2.png}
+        \caption{Vista ampliada das casas em Perth por distância à escola mais próxima}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por distância à escola mais próxima}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_view2.png}
+        \caption{Vista geral das casas em Perth por preço total}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_view.png}
+        \caption{Vista ampliada das casas em Perth por preço total}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por preço total}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_meter_view.png}
+        \caption{Vista geral das casas em Perth por preço por metro quadrado de área construída}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_meter_view2.png}
+        \caption{Vista ampliada das casas em Perth por preço por metro quadrado de área construída}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por preço por metro quadrado de área construída}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_meter_lamd_view.png}
+        \caption{Vista geral das casas em Perth por preço por metro quadrado de terreno}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price_meter_lamd_view2.png}
+        \caption{Vista ampliada das casas em Perth por preço por metro quadrado de terreno}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por preço por metro quadrado de terreno}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/cbc_distance_view.png}
+        \caption{Vista geral das casas em Perth por distância ao centro da cidade}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/cbc_distance_view2.png}
+        \caption{Vista ampliada das casas em Perth por distância ao centro da cidade}
+    \end{subfigure}
+\caption{Distribuição geográfica das casas em Perth por distância ao centro da cidade}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/bathrooms_per_house.png}
+        \caption{Gráfico circular da distribuição do número de casas de banho}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_bathrooms_per_house.png}
+        \caption{Gráfico de barras da distribuição do número de casas de banho}
+    \end{subfigure}
+\caption{Distribuição do número de casas de banho nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/bedrooms_per_house.png}
+        \caption{Gráfico circular da distribuição do número de quartos}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_bedrooms_per_house.png}
+        \caption{Gráfico de barras da distribuição do número de quartos}
+    \end{subfigure}
+\caption{Distribuição do número de quartos nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_garages_per_house.png}
+        \caption{Gráfico circular da distribuição do número de garagens}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_garage_per_house.png}
+        \caption{Gráfico de barras da distribuição do número de garagens}
+    \end{subfigure}
+\caption{Distribuição do número de garagens nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dist_garage_per_house.png}
+        \caption{Caixa de bigodes que mostra a distribuição do número de garagens}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/garage_values.png}
+        \caption{Valores mais comuns para o número de garagens neste dataset}
+    \end{subfigure}
+\caption{Distribuição do número de garagens nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_suburb.png}
+        \caption{Distribuição dos subúrbios}
+    \end{subfigure}
+\caption{Distribuição dos subúrbios das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/cbc_distance.png}
+        \caption{Distribuição da distância ao centro da cidade}
+    \end{subfigure}
+\caption{Distribuição da distância ao centro da cidade nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_nearest_sch.png}
+        \caption{Distribuição da escola mais próxima}
+    \end{subfigure}
+\caption{Distribuição da escola mais próxima das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_distance.png}
+        \caption{Distribuição da distância à escola mais próxima}
+    \end{subfigure}
+\caption{Distribuição da distância à escola mais próxima das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_rank_values.png}
+        \caption{Valores mais comuns do ranking da escola mais próxima}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/sch_rank.png}
+        \caption{Distribuição do ranking da escola mais próxima}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/Histogram_sch_rank.png}
+        \caption{Histograma da distribuição do ranking da escola mais próxima}
+    \end{subfigure}
+\caption{Distribuição do ranking da escola mais próxima das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_nearest_station.png}
+        \caption{Distribuição da estação mais próxima}
+    \end{subfigure}
+\caption{Distribuição da estação mais próxima das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/station_distance.png}
+        \caption{Distribuição da distância à estação mais próxima}
+    \end{subfigure}
+\caption{Distribuição da distância à estação mais próxima das casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_price_meter.png}
+        \caption{Distribuição do preço por metro quadrado de área construída}
+    \end{subfigure}
+\caption{Distribuição do preço por metro quadrado de área construída nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/dis_price_meter_lamb.png}
+        \caption{Distribuição do preço por metro quadrado de terreno}
+    \end{subfigure}
+\caption{Distribuição do preço por metro quadrado de terreno nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/price.png}
+        \caption{Distribuição do preço total}
+    \end{subfigure}
+\caption{Distribuição do preço total nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/floor_area.png}
+        \caption{Distribuição de metros quadrados de área construída}
+    \end{subfigure}
+\caption{Distribuição de metros quadrados de área construída nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/land_area.png}
+        \caption{Distribuição de metros quadrados de terreno}
+    \end{subfigure}
+\caption{Distribuição de metros quadrados de terreno nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/year_sold.png}
+        \caption{Distribuição do ano de venda}
+    \end{subfigure}
+\caption{Distribuição do ano de venda nas casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.8\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/estatisticas.png}
+        \caption{Estatísticas gerais}
+    \end{subfigure}
+\caption{Estatísticas gerais sobre as casas em Perth}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/matrix_linear_correlation.png}
+        \caption{Matriz de correlação linear}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/matrix_rank_correlation.png}
+        \caption{Matriz de correlação rank}
+    \end{subfigure}
+\caption{Matrizes de correlação}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/regression_models.png}
+        \caption{Modelos de regressão}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/classification_models.png}
+        \caption{Modelos de classificação}
+    \end{subfigure}
+\caption{Modelos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/workflow.png}
+        \caption{Workflow}
+    \end{subfigure}
+\caption{Workflow}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.6\textwidth}
+        \includegraphics[width=\textwidth]
+        {images/Escolhido/X-part-example.png}
+        \caption{Modelo de regressão linear}
+    \end{subfigure}
+\caption{Exemplo de Modelo}
 \end{figure}
 
 \end{document}
